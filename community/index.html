@@ -278,3 +278,9 @@ html,body{overflow:hidden!important;touch-action:auto!important}
 .feed#feed>.post .caption-panel{touch-action:pan-y!important}
 .feed#feed>.post .caption{touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
 </style>
+
+<style id="worldserva-action-rail-lowered">
+/* Lower the right-side profile and engagement controls slightly without changing their spacing or size. */
+.post-actions{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){.post-actions{bottom:calc(82px + env(safe-area-inset-bottom))!important}}
+</style>
