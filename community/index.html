@@ -218,7 +218,37 @@ html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 .bottom>.create{flex:1 1 0!important;width:20%!important;max-width:none!important;min-width:0!important;height:100%!important;align-self:stretch!important;display:grid!important;place-items:center!important;background:transparent!important;border:0!important;border-radius:0!important;position:relative!important;font-size:40px!important}
 .bottom>.create::after{content:"";position:absolute;width:46px;height:46px;border:1px solid #ffffff70;border-radius:50%;pointer-events:none}
 </style>
-</head><body>
+<style id="worldserva-feed-ui-polish">
+/* Align the brand row and give the four feed tabs balanced breathing room */
+.top{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.18) 75%,transparent 100%)!important}
+.header-main{align-items:center!important}
+.header-main .menu-wrap,.header-main .brand,.header-main .search{align-self:center!important;align-items:center!important}
+.header-main .menu-toggle{height:44px!important;display:grid!important;place-items:center!important;line-height:1!important}
+.header-main .search{height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+.top .tabs{padding:0 15px!important;justify-content:space-around!important;align-items:stretch!important;gap:0!important}
+.top .tabs button{align-self:stretch!important;justify-content:center!important;text-align:center!important;padding:7px 3px 10px!important}
+.top .tabs button.active:after{bottom:0!important;left:50%!important;transform:translateX(-50%)!important}
+/* Comfortable action rail spacing and consistent icon/label centering */
+.post-actions{gap:20px!important;right:14px!important;bottom:calc(100px + env(safe-area-inset-bottom))!important}
+.post-actions button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:5px!important;min-width:50px!important}
+.post-actions button>span{display:block!important;width:100%!important;text-align:center!important}
+.post-actions .open-profile .avatar{width:48px!important;height:48px!important;flex-basis:48px!important;border:2px solid #fff!important;border-radius:50%!important;object-fit:cover!important;padding:1px!important}
+.post-actions .save{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.post-actions .save .glyph svg{width:28px;height:28px;display:block;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.post-actions .save:has(.glyph svg) .glyph{display:flex!important;align-items:center;justify-content:center}
+/* Caption footer is lifted clear of the bottom navigation */
+.post-footer{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+.post-author .avatar{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:50%!important;object-fit:cover!important;border:1px solid #ffffffa6!important}
+.post-meta{font-size:11px!important;opacity:.82!important;margin-left:48px!important}
+.post:before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:22%;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.48) 0%,rgba(0,0,0,0) 100%)}
+.post:after{inset:auto 0 0!important;height:34%!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 100%)!important}
+.bottom{align-items:stretch!important}
+.bottom a,.bottom button{align-items:center!important;justify-content:center!important;align-self:stretch!important;display:flex!important;flex-direction:column!important}
+.bottom .symbol{display:block!important;line-height:1!important;margin:0!important}
+.bottom a.active,.bottom button.active,.bottom a[aria-current="page"],.bottom button[aria-current="page"]{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.bottom .create{align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:auto 0!important}
+@media(max-width:360px){.post-actions{gap:15px!important;right:7px!important}.post-footer{bottom:calc(72px + env(safe-area-inset-bottom))!important}}
+</style></head><body>
 <header class="top"><div class="header-main"><div class="menu-wrap"><button class="menu-toggle" id="feedMenuToggle" type="button" aria-label="Open features menu" aria-expanded="false">⋮</button><nav class="service-menu" id="feedServiceMenu" aria-label="Main menu" hidden><div class="menu-heading"><strong>Menu</strong><button type="button" id="closeFeedMenu" aria-label="Close menu">×</button></div><a href="../services/">Features</a><a href="../account/">Account</a><a href="../virtual-assistant/">Virtual Assistant</a><a href="../">Home</a><a href="../help-desk/">Help Desk</a></nav></div><a class="brand" href="../community/" aria-label="WORLDSERVA home"><svg class="brand-globe" viewBox="0 0 40 40" role="img" aria-label="WORLDSERVA globe"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 20h32.4M20 3c5 4.4 7.5 10.1 7.5 17S25 32.6 20 37M20 3c-5 4.4-7.5 10.1-7.5 17S15 32.6 20 37M6.5 11.5c4.1 2.4 8.6 3.6 13.5 3.6s9.4-1.2 13.5-3.6M6.5 28.5c4.1-2.4 8.6-3.6 13.5-3.6s9.4 1.2 13.5 3.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>WORLDSERVA</span></a><a class="search" href="../search/" aria-label="Search">⌕</a></div><div class="category-title" id="categoryTitle" hidden></div><nav class="tabs" aria-label="Main feed"><button data-tab="classes">Classes</button><button data-tab="spotlight" class="active">Spotlight</button><button data-tab="alliance">Alliance</button><button data-tab="favourites">Favourites</button></nav></header>
 <main class="feed" id="feed"><div class="empty">Loading your world…</div></main>
 <nav class="bottom"><a href="../portal/"><span class="symbol">⌂</span>Home</a><a href="#friends" id="friends"><span class="symbol">♙♙</span>Friends</a><button class="create" id="create" aria-label="Create post">＋</button><a href="../inbox/" aria-label="Inbox"><span class="symbol">✉</span>Inbox</a><a href="../account/" id="profileNav"><span class="symbol">♙</span>Profile</a></nav>
