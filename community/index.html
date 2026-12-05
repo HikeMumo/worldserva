@@ -197,7 +197,16 @@ html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 .bottom>.create{flex:0 0 48px!important;width:48px!important;max-width:48px!important;min-width:48px!important;height:48px!important;align-self:center!important;display:grid!important;place-items:center!important;background:#080808!important;border:1px solid #ffffff70!important;border-radius:50%!important;color:#fff!important;font:34px/1 "Times New Roman",Times,serif!important;padding:0!important;margin:0!important;opacity:1!important;visibility:visible!important}.bottom>.create::before{content:none!important;display:none!important}
 .bottom .symbol{font-size:25px!important;line-height:1!important}
 @media(min-width:760px){.bottom{left:calc(50% - 240px)!important;right:calc(50% - 240px)!important;width:480px!important}}
-</style></head><body>
+</style><style id="worldserva-community-icons-slightly-larger">
+/* Enlarge existing community navigation and action icons without moving or reordering them. */
+.bottom .symbol{font-size:30px!important;line-height:1!important}
+.bottom>.create{font-size:38px!important}
+.post-actions .glyph{font-size:35px!important}
+.post-actions .open-profile .avatar{width:56px!important;height:56px!important;flex-basis:56px!important}
+.menu-toggle{font-size:34px!important}
+.header-main .search{font-size:34px!important}
+</style>
+</head><body>
 <header class="top"><div class="header-main"><div class="menu-wrap"><button class="menu-toggle" id="feedMenuToggle" type="button" aria-label="Open services menu" aria-expanded="false">⋮</button><nav class="service-menu" id="feedServiceMenu" aria-label="Main menu" hidden><div class="menu-heading"><strong>Menu</strong><button type="button" id="closeFeedMenu" aria-label="Close menu">×</button></div><a href="../services/">1. Services</a><a href="../account/">2. Account</a><a href="../virtual-assistant/">3. Virtual Assistant</a><a href="../">4. Home</a><a href="../help-desk/">5. Help Desk</a></nav></div><a class="brand" href="../community/" aria-label="WORLDSERVA home"><svg class="brand-globe" viewBox="0 0 40 40" role="img" aria-label="WORLDSERVA globe"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 20h32.4M20 3c5 4.4 7.5 10.1 7.5 17S25 32.6 20 37M20 3c-5 4.4-7.5 10.1-7.5 17S15 32.6 20 37M6.5 11.5c4.1 2.4 8.6 3.6 13.5 3.6s9.4-1.2 13.5-3.6M6.5 28.5c4.1-2.4 8.6-3.6 13.5-3.6s9.4 1.2 13.5 3.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>WORLDSERVA</span></a><a class="search" href="../search/" aria-label="Search">⌕</a></div><div class="category-title" id="categoryTitle" hidden></div><nav class="tabs" aria-label="Main feed"><button data-tab="classes">Classes</button><button data-tab="spotlight" class="active">Spotlight</button><button data-tab="alliance">Alliance</button><button data-tab="favourites">Favourites</button></nav></header>
 <main class="feed" id="feed"><div class="empty">Loading your world…</div></main>
 <nav class="bottom"><a href="../portal/"><span class="symbol">⌂</span>Home</a><a href="#friends" id="friends"><span class="symbol">♙♙</span>Friends</a><button class="create" id="create" aria-label="Create post" disabled aria-disabled="true">＋</button><a href="../inbox/" aria-label="Inbox"><span class="symbol">✉</span>Inbox</a><a href="../account/"><span class="symbol">♙</span>Profile</a></nav>
