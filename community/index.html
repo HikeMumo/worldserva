@@ -197,6 +197,12 @@ html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 .bottom>.create{flex:0 0 48px!important;width:48px!important;max-width:48px!important;min-width:48px!important;height:48px!important;align-self:center!important;display:grid!important;place-items:center!important;background:#080808!important;border:1px solid #ffffff70!important;border-radius:50%!important;color:#fff!important;font:34px/1 "Times New Roman",Times,serif!important;padding:0!important;margin:0!important;opacity:1!important;visibility:visible!important}.bottom>.create::before{content:none!important;display:none!important}
 .bottom .symbol{font-size:25px!important;line-height:1!important}
 @media(min-width:760px){.bottom{left:calc(50% - 240px)!important;right:calc(50% - 240px)!important;width:480px!important}}
+
+/* Remove any active-item disc behind Home while retaining the white icon and bold label. */
+.bottom>a.active,.bottom>a[aria-current="page"]{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.bottom>a.active::before,.bottom>a.active::after,.bottom>a[aria-current="page"]::before,.bottom>a[aria-current="page"]::after{background:transparent!important;box-shadow:none!important;border:0!important}
+.bottom>a.active .symbol,.bottom>a[aria-current="page"] .symbol{color:#fff!important;font-weight:900!important}
+.bottom>a.active span,.bottom>a[aria-current="page"] span{color:#fff!important;font-weight:800!important}
 </style><style id="worldserva-community-icons-slightly-larger">
 /* Enlarge existing community navigation and action icons without moving or reordering them. */
 .bottom .symbol{font-size:30px!important;line-height:1!important}
