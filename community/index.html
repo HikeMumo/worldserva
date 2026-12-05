@@ -210,6 +210,14 @@ html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 /* Enlarge only the Home and Inbox icons; preserve navigation layout. */
 .bottom>a:nth-child(1) .symbol,.bottom>a:nth-child(4) .symbol{font-size:36px!important;line-height:1!important}
 </style>
+<style id="worldserva-search-and-balanced-bottom-nav">
+/* Make the search lens clearer and give all five bottom navigation positions equal width. */
+.header-main .search{font-size:42px!important;line-height:1!important}
+.bottom{justify-content:stretch!important;gap:0!important}
+.bottom>a,.bottom>button{flex:1 1 0!important;width:20%!important;max-width:none!important;min-width:0!important}
+.bottom>.create{flex:1 1 0!important;width:20%!important;max-width:none!important;min-width:0!important;height:100%!important;align-self:stretch!important;display:grid!important;place-items:center!important;background:transparent!important;border:0!important;border-radius:0!important;position:relative!important;font-size:40px!important}
+.bottom>.create::after{content:"";position:absolute;width:46px;height:46px;border:1px solid #ffffff70;border-radius:50%;pointer-events:none}
+</style>
 </head><body>
 <header class="top"><div class="header-main"><div class="menu-wrap"><button class="menu-toggle" id="feedMenuToggle" type="button" aria-label="Open features menu" aria-expanded="false">⋮</button><nav class="service-menu" id="feedServiceMenu" aria-label="Main menu" hidden><div class="menu-heading"><strong>Menu</strong><button type="button" id="closeFeedMenu" aria-label="Close menu">×</button></div><a href="../services/">Features</a><a href="../account/">Account</a><a href="../virtual-assistant/">Virtual Assistant</a><a href="../">Home</a><a href="../help-desk/">Help Desk</a></nav></div><a class="brand" href="../community/" aria-label="WORLDSERVA home"><svg class="brand-globe" viewBox="0 0 40 40" role="img" aria-label="WORLDSERVA globe"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 20h32.4M20 3c5 4.4 7.5 10.1 7.5 17S25 32.6 20 37M20 3c-5 4.4-7.5 10.1-7.5 17S15 32.6 20 37M6.5 11.5c4.1 2.4 8.6 3.6 13.5 3.6s9.4-1.2 13.5-3.6M6.5 28.5c4.1-2.4 8.6-3.6 13.5-3.6s9.4 1.2 13.5 3.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>WORLDSERVA</span></a><a class="search" href="../search/" aria-label="Search">⌕</a></div><div class="category-title" id="categoryTitle" hidden></div><nav class="tabs" aria-label="Main feed"><button data-tab="classes">Classes</button><button data-tab="spotlight" class="active">Spotlight</button><button data-tab="alliance">Alliance</button><button data-tab="favourites">Favourites</button></nav></header>
 <main class="feed" id="feed"><div class="empty">Loading your world…</div></main>
