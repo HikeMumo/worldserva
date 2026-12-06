@@ -107,4 +107,5 @@ st.textContent += `
 #profileScreen .p-identity h2,#profileScreen .p-identity-info>p,#profileScreen .p-bio,#profileScreen .p-grid,#profileScreen .p-tile{font-family:"Times New Roman",serif!important}
 @media(max-width:380px){#profileScreen>.p-main{padding-left:.5cm!important;padding-right:.5cm!important}#profileScreen .p-avatar-wrap{flex-basis:104px!important;width:104px!important;height:104px!important}#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:104px!important;height:104px!important}}
 `;
+st.textContent += "\n/* Profile name positioned with 1 cm clearance from viewport top; only name moves. */\n#profileScreen .p-identity h2{position:relative!important;transform:translateY(-2cm)!important;margin-top:0!important}\n";
 })();
