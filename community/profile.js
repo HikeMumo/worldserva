@@ -203,3 +203,15 @@ finalProfileFix.textContent=`
 `;
 document.head.appendChild(finalProfileFix);
 })();
+
+
+/* WORLDSERVA: retire the legacy Account page from the community experience. The social Profile remains the sole member profile destination. */
+(()=>{
+ const legacySelectors=['#accountScreen','#accountPage','#account-settings','.account-screen','.account-page','[data-page="account"]','[data-route="account"]'];
+ const removeLegacy=()=>{document.querySelectorAll(legacySelectors.join(',')).forEach(node=>node.remove());document.querySelectorAll('a[href]').forEach(a=>{const href=(a.getAttribute('href')||'').toLowerCase();if(/^\/?(account|account\/|settings\/account|profile\/settings)([?#].*)?$/.test(href.replace(/^\.\.\//,''))){a.remove();}});};
+ const openSocialProfile=()=>{removeLegacy();const current=window.WORLDSERVA_PROFILE_CONTEXT?.getUser?.();if(window.WORLDSERVA_OPEN_PROFILE&&current?.id)window.WORLDSERVA_OPEN_PROFILE(current.id);};
+ removeLegacy();
+ document.addEventListener('click',event=>{const link=event.target.closest?.('a[href]');if(!link)return;const href=(link.getAttribute('href')||'').toLowerCase();if(/^\/?(account|account\/|settings\/account|profile\/settings)([?#].*)?$/.test(href.replace(/^\.\.\//,''))){event.preventDefault();event.stopImmediatePropagation();openSocialProfile();}},true);
+ const retireAccountHash=()=>{if(/^#(account|account-settings|settings-account)$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search+'#my-profile');openSocialProfile();}};
+ window.addEventListener('hashchange',retireAccountHash);retireAccountHash();
+})();
