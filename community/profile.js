@@ -192,3 +192,13 @@ st.textContent += `
 #profileScreen.open{pointer-events:auto!important}
 `;
 })();
+
+/* Remove the avatar edit and story-add overlays completely; keep the profile photo itself. */
+#profileScreen #pAvatarChange,
+#profileScreen #pStoryAdd,
+#profileScreen .p-avatar #pAvatarChange,
+#profileScreen .p-avatar #pStoryAdd{
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
