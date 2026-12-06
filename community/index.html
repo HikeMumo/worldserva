@@ -313,6 +313,51 @@ nav.bottom>#profileNav{
 #profileScreen.open{pointer-events:auto!important}
 </style>
 
+
+<style id="worldserva-community-all-black">
+/* Community surfaces: remove cream/white panels and icon-area backgrounds. */
+html,body,.top,.feed#feed,nav.bottom,.bottom,.bottom-nav,
+.create-menu,.create-menu-inner,.camera-choice,.camera-choice-inner,
+.comment-panel,.comment-panel>header,.composer,#composer.composer,
+#composer header,.editor-toolbar,.editor-toolbar button,.media-edit,
+.preview-wrap,.camera-screen,.camera-top,.camera-tools,.camera-extra,
+.camera-actions,.filter-strip,.camera-hint,.post-text-only,.post-text-only .caption-panel,
+.empty,.empty button,.status,.service-menu,.service-menu .menu-heading{
+ background:#000!important;color:#fff!important;
+}
+#composer.composer{border:0!important;box-shadow:none!important}
+#composer header{border-color:#333!important}
+#composer textarea,#composer #postLinkURL,#composer #postCategoryTag,
+#composer .media-edit select,#commentForm input,.comment-panel input,
+.create-menu input,.camera-choice input{
+ background:#000!important;color:#fff!important;border:1px solid #444!important;
+}
+#composer textarea::placeholder,#composer #postLinkURL::placeholder,
+#commentForm input::placeholder{color:#aaa!important}
+#composer .editor-toolbar{border-color:#333!important}
+#composer .editor-toolbar button{border-color:#333!important;color:#fff!important}
+#composer .editor-hint,#composer .media-edit,.media-edit{color:#ddd!important}
+#composer #removeFile{background:transparent!important;color:#ff7777!important}
+nav.bottom,nav.bottom>a,nav.bottom>button,nav.bottom a,nav.bottom button,
+nav.bottom .icon,nav.bottom svg,.bottom .icon,.bottom svg{
+ background:#000!important;color:#fff!important;fill:currentColor!important;
+}
+.post-actions,.post-actions button,.post-actions .glyph,
+.header-main .menu-toggle,.header-main .search,.top .tabs button,
+#feedMenuToggle,.bottom a span,.bottom button span{
+ background:transparent!important;color:#fff!important;
+}
+.top .tabs button.active{color:#fff!important}
+.top .tabs button.active:after{background:#fff!important}
+.create-menu button,.camera-choice button,.camera-top button,
+.camera-tools button,.camera-extra button,.comment-panel button{
+ background:#000!important;color:#fff!important;border-color:#444!important;
+}
+#publish,#publishStory{background:#000!important;color:#fff!important;border:1px solid #fff!important}
+.post-text-only .caption,.post-text-only .post-footer,
+.post-text-only .post-author,.post-text-only .post-meta{background:#000!important;color:#fff!important}
+</style>
+
 </body></html>
 <style id="worldserva-feed-scroll-unblocked">
 /* Restore reliable vertical swipe/scroll on mobile: fixed viewport feed, explicit scrollable stack. */
