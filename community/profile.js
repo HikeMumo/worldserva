@@ -68,6 +68,17 @@ polish.textContent=`
 #profileScreen .p-actions button{border:0!important}
 #profileScreen .p-tabs{border-bottom:1px solid #e8e4dc!important}
 #profileScreen #pAvatarChange,#profileScreen #pStoryAdd{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+/* Consistent profile palette: white surface, pure black text, red selection, green actions. */
+#profileScreen,#profileScreen .p-main,#profileScreen .p-sub,#profileScreen .p-sub header,
+#profileScreen .p-more-panel,#profileScreen .p-more-panel button{background:#fff!important;color:#000!important}
+#profileScreen,#profileScreen *{color:#000!important}
+#profileScreen .p-tabs button{color:#000!important}
+#profileScreen .p-tabs button.active:after{background:#c62828!important}
+#profileScreen .p-actions button,#profileScreen .p-sub button,
+#profileScreen #pSocials a,#profileScreen .p-member button{color:#087b38!important}
+#profileScreen .p-tile,#profileScreen .p-tile>span:not(.view-count){background:#f5f5f5!important;color:#000!important}
+#profileScreen .p-empty,#profileScreen #pStatus{color:#000!important}
 `;
 document.head.appendChild(polish);
 
