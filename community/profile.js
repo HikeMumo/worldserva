@@ -352,3 +352,62 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  `;
  document.head.appendChild(s);
 })();
+
+
+/* Page-width avatar glass panel: 0.5cm from each page edge; panel ends above the name. */
+(()=>{
+ const s=document.createElement("style");
+ s.id="worldserva-avatar-card-page-width";
+ s.textContent=`
+  #profileScreen .p-avatar-wrap{
+   display:flex!important;
+   position:relative!important;
+   align-items:center!important;
+   justify-content:center!important;
+   box-sizing:border-box!important;
+   width:calc(100% + 36px - 1cm)!important;
+   max-width:none!important;
+   height:auto!important;
+   min-height:calc(150px + 1cm)!important;
+   padding:.5cm!important;
+   margin:0 0 0 -18px!important;
+   left:auto!important;
+   right:auto!important;
+   top:auto!important;
+   bottom:auto!important;
+   transform:none!important;
+   border:1px solid rgba(0,0,0,.10)!important;
+   border-radius:22px!important;
+   background:rgba(255,255,255,.38)!important;
+   -webkit-backdrop-filter:blur(12px)!important;
+   backdrop-filter:blur(12px)!important;
+   box-shadow:0 8px 24px rgba(0,0,0,.08)!important;
+  }
+  #profileScreen .p-avatar{
+   position:relative!important;
+   inset:auto!important;
+   flex:0 0 150px!important;
+   width:150px!important;height:150px!important;
+   margin:0!important;
+  }
+  #profileScreen .p-avatar img,
+  #profileScreen .p-avatar video,
+  #profileScreen .p-avatar span{width:150px!important;height:150px!important}
+  #profileScreen .p-identity-info{margin:.5cm 0 0!important}
+  @media(max-width:380px){
+   #profileScreen .p-avatar-wrap{
+    width:calc(100% + 28px - 1cm)!important;
+    min-height:calc(140px + 1cm)!important;
+    padding:.5cm!important;
+    margin-left:-14px!important;
+   }
+   #profileScreen .p-avatar{
+    flex-basis:140px!important;width:140px!important;height:140px!important;
+   }
+   #profileScreen .p-avatar img,
+   #profileScreen .p-avatar video,
+   #profileScreen .p-avatar span{width:140px!important;height:140px!important}
+  }
+ `;
+ document.head.appendChild(s);
+})();
