@@ -169,6 +169,22 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
   #profileScreen .p-avatar-wrap,#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:140px!important;height:140px!important}
   #profileScreen .p-more-menu{right:.5cm!important}
  }
+ /* Final palette lock: warm white surface, pure black content, restrained functional accents. */
+ #profileScreen.open,#profileScreen.open>.p-main,#profileScreen .p-sub,
+ #profileScreen .p-more-panel,#profileScreen .p-more-panel button{background:#fffdf7!important;color:#000!important}
+ #profileScreen .p-identity h2,#profileScreen .p-identity-info>p,
+ #profileScreen .p-bio,#profileScreen .p-stats button,
+ #profileScreen .p-stats b,#profileScreen .p-actions button,
+ #profileScreen .p-tabs button.active,#profileScreen .p-sub header,
+ #profileScreen .p-sub p,#profileScreen #pStatus{color:#000!important}
+ #profileScreen .p-stats span,#profileScreen .p-tabs button{color:#222!important}
+ #profileScreen .p-actions button,#profileScreen .p-tabs{border-color:#ded8cc!important}
+ #profileScreen .p-tabs button.active:after{background:#c62828!important}
+ #profileScreen #pSocials a,#profileScreen .p-sub button{color:#087b38!important}
+ #profileScreen .p-tile{background:#f3f0e9!important}
+ #profileScreen .p-tile>span:not(.view-count){background:#f3f0e9!important;color:#000!important}
+ #profileScreen .p-empty{color:#000!important}
+
  `;
  document.head.appendChild(style);
 })();
