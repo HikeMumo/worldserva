@@ -212,3 +212,22 @@ html:has(body.worldserva-profile-page),html:has(body.worldserva-profile-page) bo
 #profileScreen .p-member{border-bottom:1px solid #ffffff25!important}
 #profileScreen .p-more-panel{box-shadow:0 8px 24px #000b!important}
 `;document.head.appendChild(s);})();
+
+
+/* WORLDSERVA profile colour lock: neutral white/cream surfaces, black text, green links/actions, red active indicator. */
+(()=>{const style=document.createElement("style");style.id="worldserva-profile-colour-lock";style.textContent=`
+#profileScreen.open,#profileScreen.open .p-main,#profileScreen.open .p-sub,#profileScreen.open .p-sub header,#profileScreen.open .p-more-panel,#profileScreen.open .p-more-panel button{background-color:#fff!important;color:#000!important}
+#profileScreen.open,#profileScreen.open *{font-family:"Times New Roman",Times,serif!important}
+#profileScreen.open :is(h1,h2,h3,h4,p,span,b,strong,label,small,li,div,header,section){color:#000!important}
+#profileScreen.open :is(a,[role="link"]){color:#087b38!important}
+#profileScreen.open :is(button,[role="button"]){color:#000!important;background-color:transparent!important}
+#profileScreen.open :is(.p-actions button,.p-sub button,[data-action],.p-follow,.p-message,.p-edit-profile){color:#087b38!important}
+#profileScreen.open :is([data-delete],.delete,.danger,[aria-label*="Delete"]){color:#c62828!important}
+#profileScreen.open .p-tabs button.active{color:#000!important}#profileScreen.open .p-tabs button.active:after{background:#c62828!important}
+#profileScreen.open input,#profileScreen.open textarea,#profileScreen.open select{background:#fff!important;color:#000!important;border-color:#d8d3ca!important}
+#profileScreen.open input::placeholder,#profileScreen.open textarea::placeholder{color:#666!important;opacity:1!important}
+#profileScreen.open .p-avatar,#profileScreen.open .p-tile{background:#f4f1e9!important}
+#profileScreen.open .p-more-panel{border:0!important;box-shadow:0 3px 14px #00000018!important}
+#profileScreen.open .p-more-panel button{border:0!important;border-bottom:1px solid #eee!important}
+#profileScreen.open :is(.cyan,.text-cyan,.text-blue,.link-blue){color:#000!important}
+`;document.head.appendChild(style);})();
