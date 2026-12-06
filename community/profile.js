@@ -228,3 +228,56 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  `;
  document.head.appendChild(s);
 })();
+
+
+/* WORLDSERVA profile avatar glass card and exact spacing. */
+(()=>{
+ const style=document.createElement("style");
+ style.id="worldserva-profile-avatar-glass-card";
+ style.textContent=`
+  #profileScreen .p-avatar-wrap{
+   box-sizing:border-box!important;
+   width:calc(150px + 1cm)!important;
+   height:calc(150px + 1cm)!important;
+   padding:0!important;
+   border:1px solid rgba(0,0,0,.10)!important;
+   border-radius:22px!important;
+   background:rgba(255,255,255,.38)!important;
+   -webkit-backdrop-filter:blur(12px)!important;
+   backdrop-filter:blur(12px)!important;
+   box-shadow:0 8px 24px rgba(0,0,0,.08)!important;
+  }
+  #profileScreen .p-avatar{
+   inset:.5cm!important;
+   width:150px!important;
+   height:150px!important;
+  }
+  #profileScreen .p-avatar img,
+  #profileScreen .p-avatar video,
+  #profileScreen .p-avatar span{
+   width:150px!important;
+   height:150px!important;
+  }
+  #profileScreen .p-identity-info{
+   margin:.5cm 0 0!important;
+  }
+  @media(max-width:380px){
+   #profileScreen .p-avatar-wrap{
+    width:calc(140px + 1cm)!important;
+    height:calc(140px + 1cm)!important;
+   }
+   #profileScreen .p-avatar{
+    inset:.5cm!important;
+    width:140px!important;
+    height:140px!important;
+   }
+   #profileScreen .p-avatar img,
+   #profileScreen .p-avatar video,
+   #profileScreen .p-avatar span{
+    width:140px!important;
+    height:140px!important;
+   }
+  }
+ `;
+ document.head.appendChild(style);
+})();
