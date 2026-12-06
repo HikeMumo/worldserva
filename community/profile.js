@@ -91,3 +91,5 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
 st.textContent += "\n/* 1 cm clear space above profile contents */\n#profileScreen>.p-main{padding-top:1cm!important}\n";
 
 st.textContent += "\n/* Profile page edge spacing: 1 cm at top, 0.5 cm on remaining sides. */\n#profileScreen>.p-main{padding:1cm 0.5cm 90px!important}\n#profileScreen .p-grid{width:100%!important;margin:0!important}\n#profileScreen .p-tabs{margin:8px 0 0!important;padding:0!important}\n";
+
+st.textContent += "\n/* Updated profile spacing: 3 cm top, 1 cm sides, 5 cm bottom plus nav clearance. */\n#profileScreen>.p-main{padding:3cm 1cm calc(5cm + 90px + env(safe-area-inset-bottom))!important}\n#profileScreen .p-grid{width:100%!important;margin:0!important}\n#profileScreen .p-tabs{margin:8px 0 0!important;padding:0!important}\n";
