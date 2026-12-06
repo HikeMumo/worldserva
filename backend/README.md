@@ -93,3 +93,18 @@ The independent execution gateway core is in `src/execution-gateway.mjs`; its au
 - This is not a broker backend. No live accounts, real orders, deposits, withdrawals or client-money movement are enabled.
 
 Before any public trading or money movement, complete production-grade risk and accounting design, rate limiting, monitoring, incident response, independent security review, licensed market-data and execution agreements, and all applicable company and regulatory approvals. Do not use real funds.
+
+
+## WORLDSERVA application security protection
+
+The native HTTP server now runs a security inspection before application routes:
+
+- Request-rate limiting: 180 requests per source IP per rolling 60-second bucket by default. Override with `SECURITY_REQUESTS_PER_MINUTE`.
+- URL signature detection for common SQL injection, reflected XSS, path traversal and command-injection probes. Matching requests are blocked for 30 minutes.
+- Repeated authentication failures: eight failures from one IP within ten minutes trigger a 15-minute temporary block.
+- Structured security events are written to Render application logs. IP addresses are hashed in event records.
+- The administrator-only endpoint `GET /api/v1/security/status` returns recent events and active blocks. It requires an authorization bearer token configured as `WORLDSERVA_SECURITY_ADMIN_TOKEN` (at least 32 characters).
+
+Set `WORLDSERVA_SECURITY_ADMIN_TOKEN` as a secret environment variable in Render before using the dashboard endpoint. Generate a unique random value in a password manager; never commit it or put it in frontend code. Send it only in the `Authorization: Bearer <token>` header from a trusted administrator tool.
+
+**Deployment limits:** the in-process counters and temporary blocks are local to one Node process and reset on restart. They are suitable as an additional application layer, not as distributed DDoS protection or a substitute for a shared Redis/Valkey limiter, CDN/WAF, hardened authentication, database policies, backups and security monitoring. The app trusts the first address in `X-Forwarded-For`; keep the backend behind Render's proxy and do not expose it directly to untrusted networks.
