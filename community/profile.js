@@ -191,45 +191,15 @@ st.textContent += `
 #profileScreen:not(.open){display:none!important;pointer-events:none!important}
 #profileScreen.open{pointer-events:auto!important}
 `;
+
+/* Final profile corrections are injected as CSS, not parsed as JavaScript. */
+const finalProfileFix=document.createElement("style");
+finalProfileFix.textContent=`
+#profileScreen #pAvatarChange,#profileScreen #pStoryAdd{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#profileScreen .p-identity{position:relative!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important}
+#profileScreen .p-avatar-wrap{position:relative!important;inset:auto!important;transform:none!important;flex:0 0 140px!important;width:140px!important;height:140px!important;margin:0 1cm 0 0!important}
+#profileScreen .p-avatar{position:absolute!important;inset:0!important}
+#profileScreen .p-more-menu{position:static!important;inset:auto!important;transform:none!important;margin:0!important}
+`;
+document.head.appendChild(finalProfileFix);
 })();
-
-/* Remove the avatar edit and story-add overlays completely; keep the profile photo itself. */
-#profileScreen #pAvatarChange,
-#profileScreen #pStoryAdd,
-#profileScreen .p-avatar #pAvatarChange,
-#profileScreen .p-avatar #pStoryAdd{
- display:none!important;
- visibility:hidden!important;
- pointer-events:none!important;
-}
-
-/* Final correction: avatar and three-dot control belong to page flow, never the viewport. */
-#profileScreen .p-identity{
- position:relative!important;
- display:flex!important;
- align-items:flex-start!important;
- justify-content:space-between!important;
-}
-#profileScreen .p-avatar-wrap{
- position:relative!important;
- inset:auto!important;
- top:auto!important;
- right:auto!important;
- bottom:auto!important;
- left:auto!important;
- transform:none!important;
- flex:0 0 140px!important;
- width:140px!important;
- height:140px!important;
- margin:0 1cm 0 0!important;
-}
-#profileScreen .p-avatar{
- position:absolute!important;
- inset:0!important;
-}
-#profileScreen .p-more-menu{
- position:static!important;
- inset:auto!important;
- transform:none!important;
- margin:0!important;
-}
