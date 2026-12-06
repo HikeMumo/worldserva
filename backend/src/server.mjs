@@ -41,7 +41,7 @@ function send(res, status, payload) {
     "x-content-type-options": "nosniff",
     "referrer-policy": "no-referrer",
     "x-frame-options": "DENY",
-    "access-control-allow-origin": "*",
+    ...(res.getHeader("access-control-allow-origin") ? { "access-control-allow-origin": res.getHeader("access-control-allow-origin"), "vary": "Origin" } : {}),
     "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "Authorization, Content-Type",
     "access-control-max-age": "600"
@@ -143,6 +143,13 @@ export function createApp(engine = null, marketData = fetchTraderMadeQuotes, aut
   };
   return createServer(async (req, res) => {
     const url = new URL(req.url, `http://${HOST}:${PORT}`);
+    const requestOrigin = req.headers.origin;
+    const allowedOrigins = new Set((process.env.WORLDSERVA_ALLOWED_ORIGINS || "https://worldwide-serva.onrender.com,https://worldwideserva.onrender.com").split(",").map(origin => origin.trim()).filter(Boolean));
+    if (requestOrigin && allowedOrigins.has(requestOrigin)) res.setHeader("access-control-allow-origin", requestOrigin);
+    res.setHeader("vary", "Origin");
+    if (req.method === "OPTIONS" && requestOrigin && !allowedOrigins.has(requestOrigin)) {
+      return send(res, 403, { ok: false, error: "This website origin is not allowed." });
+    }
     if (req.method !== "OPTIONS") {
       const securityResult = security.inspect(req);
       if (securityResult.blocked) {
@@ -158,7 +165,7 @@ export function createApp(engine = null, marketData = fetchTraderMadeQuotes, aut
     }
     if (req.method === "OPTIONS") {
       res.writeHead(204, {
-        "access-control-allow-origin": "*",
+        ...(res.getHeader("access-control-allow-origin") ? { "access-control-allow-origin": res.getHeader("access-control-allow-origin"), "vary": "Origin" } : {}),
         "access-control-allow-methods": "GET, POST, OPTIONS",
         "access-control-allow-headers": "Authorization, Content-Type",
         "access-control-max-age": "600",
