@@ -10,6 +10,7 @@ import { createSupabaseExecutionRepository } from "./execution-persistence.mjs";
 import { createHttpCounterpartyAdapter } from "./http-counterparty-adapter.mjs";
 import { createWorldservaAIHandler } from "./worldserva-ai.mjs";
 import { createWorldservaTranslationHandler } from "./worldserva-translation.mjs";
+import { WorldservaSecurity } from "./security.mjs";
 
 const HOST = "0.0.0.0";
 const PORT = Number(process.env.PORT || 8787);
@@ -102,6 +103,7 @@ async function readJson(req, maxBytes = 16_384) {
 }
 
 export function createApp(engine = null, marketData = fetchTraderMadeQuotes, authenticateUser = authenticate, repository = demoRepository, marketHistory = fetchHistoricalCandles, executionGateway = liveExecutionGateway) {
+  const security = new WorldservaSecurity({ maxRequests: Number(process.env.SECURITY_REQUESTS_PER_MINUTE || 180) });
   const memberEngines = new Map();
   const rateBuckets = new Map();
   const aiRateBuckets = new Map();
@@ -141,6 +143,19 @@ export function createApp(engine = null, marketData = fetchTraderMadeQuotes, aut
   };
   return createServer(async (req, res) => {
     const url = new URL(req.url, `http://${HOST}:${PORT}`);
+    if (req.method !== "OPTIONS") {
+      const securityResult = security.inspect(req);
+      if (securityResult.blocked) {
+        res.setHeader("retry-after", String(securityResult.retryAfterSeconds));
+        return send(res, securityResult.reason === "rate_limit" ? 429 : 403, {
+          ok: false,
+          error: securityResult.reason === "rate_limit"
+            ? "Too many requests. Please wait before trying again."
+            : "Request blocked by WORLDSERVA security protection.",
+          retryAfterSeconds: securityResult.retryAfterSeconds
+        });
+      }
+    }
     if (req.method === "OPTIONS") {
       res.writeHead(204, {
         "access-control-allow-origin": "*",
@@ -153,6 +168,17 @@ export function createApp(engine = null, marketData = fetchTraderMadeQuotes, aut
       });
       return res.end();
     }
+    if (req.method === "GET" && url.pathname === "/api/v1/security/status") {
+      if (!security.adminToken || security.adminToken.length < 32) {
+        return send(res, 503, { ok: false, error: "Security dashboard is not configured. Set WORLDSERVA_SECURITY_ADMIN_TOKEN in the hosting environment." });
+      }
+      if (!security.authorizeAdmin(req)) {
+        security.event("security_dashboard_unauthorized", req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown");
+        return send(res, 401, { ok: false, error: "Administrator authorization required." });
+      }
+      return send(res, 200, security.dashboard());
+    }
+
     if (url.pathname === "/api/v1/worldserva/translate") {
       const translationHandler = createWorldservaTranslationHandler();
       return translationHandler(req, res, async () => {
@@ -205,8 +231,10 @@ export function createApp(engine = null, marketData = fetchTraderMadeQuotes, aut
 
     const user = await authenticateUser(req);
     if (!user || typeof user.id !== "string" || !user.id) {
-      return send(res, 401, { ok: false, error: "A valid HikeyFX member session is required." });
+      security.recordAuthFailure(req);
+      return send(res, 401, { ok: false, error: "A valid WORLDSERVA member session is required." });
     }
+    security.recordAuthSuccess(req);
     const retryAfterSeconds = consumeRateLimit(user.id, ratePolicy(req.method, url.pathname));
     if (retryAfterSeconds > 0) {
       return send(res, 429, { ok: false, error: "Too many requests. Please retry shortly.", retryAfterSeconds });
