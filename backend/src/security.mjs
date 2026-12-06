@@ -61,8 +61,10 @@ export class WorldservaSecurity {
     if (block) this.blocked.delete(ip);
 
     const target = String(req.url || "/").slice(0, 4096);
+    let decodedTarget = target;
+    try { decodedTarget = decodeURIComponent(target); } catch { /* malformed encodings are handled by the route parser */ }
     for (const rule of ATTACK_PATTERNS) {
-      if (rule.pattern.test(target)) {
+      if (rule.pattern.test(target) || rule.pattern.test(decodedTarget)) {
         this.blocked.set(ip, { until: now + ATTACK_BLOCK_MS, reason: rule.type });
         this.event("attack_signature", ip, { category: rule.type, method: req.method, path: target.split("?")[0].slice(0, 180) });
         return { blocked: true, retryAfterSeconds: Math.ceil(ATTACK_BLOCK_MS / 1000), reason: rule.type };
