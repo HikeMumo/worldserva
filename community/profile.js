@@ -92,11 +92,6 @@ st.textContent += "\n/* 1 cm clear space above profile contents */\n#profileScre
 st.textContent += "\n/* Profile page edge spacing: 1 cm at top, 0.5 cm on remaining sides. */\n#profileScreen>.p-main{padding:1cm 0.5cm 90px!important}\n#profileScreen .p-grid{width:100%!important;margin:0!important}\n#profileScreen .p-tabs{margin:8px 0 0!important;padding:0!important}\n";
 
 st.textContent += "\n/* Updated profile spacing: 3 cm top, 1 cm sides, 5 cm bottom plus nav clearance; larger profile photo. */\n#profileScreen>.p-main{padding:3cm 1cm calc(5cm + 90px + env(safe-area-inset-bottom))!important}\n#profileScreen .p-avatar-wrap{flex:0 0 112px!important;width:112px!important;height:112px!important;margin-right:12px!important;transform:translateX(-12px)!important}\n#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:112px!important;height:112px!important}\n#profileScreen .p-story-bubble{display:none!important}\n#profileScreen .p-grid{width:100%!important;margin:0!important}\n#profileScreen .p-tabs{margin:8px 0 0!important;padding:0!important}\n";
+/* Restore the approved social profile layout and its three-dot control. */
+st.textContent += "\n#profileScreen .p-more-menu{position:fixed!important;top:1cm!important;right:0.5cm!important;left:auto!important;bottom:auto!important;z-index:1001!important;width:32px!important;height:36px!important;margin:0!important;transform:none!important}\n#profileScreen>.p-main{padding-top:3cm!important;padding-left:0.5cm!important;padding-right:0.5cm!important;padding-bottom:calc(5cm + 90px + env(safe-area-inset-bottom))!important}\n";
 })();
-
-/* Three-dot profile menu: fixed at the top-right, 1 cm from both screen edges. */
-#profileScreen .p-more-menu{position:fixed!important;top:1cm!important;right:1cm!important;left:auto!important;bottom:auto!important;z-index:1001!important;width:32px!important;height:36px!important;margin:0!important;transform:none!important}
-
-/* Final profile edge spacing: 0.5 cm left/right; menu 1 cm from top and 0.5 cm from right. */
-#profileScreen>.p-main{padding-left:0.5cm!important;padding-right:0.5cm!important}
-#profileScreen .p-more-menu{top:1cm!important;right:0.5cm!important}
