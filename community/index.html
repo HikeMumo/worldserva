@@ -436,3 +436,43 @@ nav.bottom>a,nav.bottom>button,.bottom>a,.bottom>button,
   box-shadow:none!important;
 }
 </style>
+
+<style id="worldserva-active-category-tab-visibility">
+/* Keep the selected feed category unmistakably visible after every tap. */
+nav.top .tabs button,
+.top nav.tabs button {
+  color:#d0d0d0!important;
+  -webkit-text-fill-color:#d0d0d0!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+nav.top .tabs button.active,
+.top nav.tabs button.active,
+nav.top .tabs button[aria-pressed="true"],
+.top nav.tabs button[aria-pressed="true"] {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-weight:700!important;
+  text-shadow:0 0 1px #fff!important;
+}
+nav.top .tabs button.active::after,
+.top nav.tabs button.active::after {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;
+  bottom:1px!important;
+  width:34px!important;
+  height:4px!important;
+  transform:translateX(-50%)!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+</style>
+<script id="worldserva-active-category-tab-state">
+(()=>{const tabs=[...document.querySelectorAll('.top .tabs [data-tab]')];if(!tabs.length)return;function sync(){tabs.forEach(b=>{const active=b.classList.contains('active');b.setAttribute('aria-pressed',String(active));});}tabs.forEach(b=>b.addEventListener('click',()=>{requestAnimationFrame(sync);}));sync();})();
+</script>
