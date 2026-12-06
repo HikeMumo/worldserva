@@ -49,6 +49,28 @@ body.worldserva-profile-page .feed,body.worldserva-profile-page .header-main,bod
 .bottom{z-index:1005!important}
 @media(max-width:380px){#profileScreen>.p-main{padding-left:14px!important;padding-right:14px!important}#profileScreen .p-identity-info{width:calc(100% - 135px)!important;max-width:calc(100% - 135px)!important}#profileScreen .p-avatar-wrap{width:100px!important;height:100px!important;right:1.5cm!important}#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:100px!important;height:100px!important}}`;
 document.head.appendChild(st);
+
+const polish=document.createElement("style");
+polish.textContent=`
+/* Profile layout: centered slightly-left avatar, page-flow scrolling, independent top-right menu. */
+#profileScreen{background:#fff!important;color:#000!important;font-family:"Times New Roman",Times,serif!important}
+#profileScreen>.p-main{padding-top:1cm!important;overflow:visible!important;background:#fff!important;color:#000!important}
+#profileScreen .p-identity{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important}
+#profileScreen .p-avatar-wrap{position:relative!important;display:block!important;order:0!important;top:auto!important;right:auto!important;bottom:auto!important;left:calc(50% - .35cm)!important;transform:translateX(-50%)!important;width:132px!important;height:132px!important;margin:0!important;z-index:1!important}
+#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:132px!important;height:132px!important}
+#profileScreen .p-identity-info{position:relative!important;order:1!important;display:block!important;width:100%!important;max-width:100%!important;margin:1cm 0 0!important;padding:0!important;text-align:left!important}
+#profileScreen .p-identity h2{color:#000!important;font:700 23px/1.25 "Times New Roman",Times,serif!important}
+#profileScreen .p-identity-info>p,#profileScreen .p-bio,#profileScreen .p-stats button,#profileScreen .p-stats b,#profileScreen .p-stats span{color:#000!important}
+#profileScreen .p-more-menu{position:absolute!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;transform:none!important;color:#000!important;z-index:5!important}
+#profileScreen .p-more-panel{top:42px!important;right:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+#profileScreen .p-more-panel button{background:#fff!important;color:#000!important}
+#profileScreen #pSocials a,#profileScreen .p-sub button{color:#087b38!important}
+#profileScreen .p-actions button{border:0!important}
+#profileScreen .p-tabs{border-bottom:1px solid #e8e4dc!important}
+#profileScreen #pAvatarChange,#profileScreen #pStoryAdd{display:none!important;visibility:hidden!important;pointer-events:none!important}
+`;
+document.head.appendChild(polish);
+
 function page(id){root.querySelectorAll(".p-sub").forEach(x=>x.hidden=x.id!==id);root.querySelector(".p-main").hidden=!!id;}
 function status(t){$("pStatus").textContent=t||"";}
 function avatar(p){return p?.avatar_type==="video"&&p.avatar_url?'<video src="'+esc(p.avatar_url)+'" autoplay muted loop playsinline></video>':p?.avatar_url?'<img src="'+esc(p.avatar_url)+'">':'<span>◉</span>';}
