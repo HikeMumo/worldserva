@@ -112,3 +112,63 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  const retireAccountHash=()=>{if(/^#(account|account-settings|settings-account)$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search+'#my-profile');openSocialProfile();}};
  window.addEventListener('hashchange',retireAccountHash);retireAccountHash();
 })();
+
+
+/* Final corrective pass: make the social profile a normal scrolling page with a stable, uncluttered hierarchy. */
+(()=>{
+ const style=document.createElement("style");
+ style.id="worldserva-profile-final-correction";
+ style.textContent=`
+ html:has(body.worldserva-profile-page){height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ html:has(body.worldserva-profile-page) body{position:static!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow-x:hidden!important;overflow-y:visible!important;overscroll-behavior-y:auto!important}
+ body.worldserva-profile-page{position:static!important;height:auto!important;min-height:100vh!important;overflow-x:hidden!important;overflow-y:visible!important;background:#fff!important;color:#000!important}
+ body.worldserva-profile-page .feed,
+ body.worldserva-profile-page .top,
+ body.worldserva-profile-page .header-main,
+ body.worldserva-profile-page .category-title{display:none!important}
+ #profileScreen.open{display:block!important;position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important;background:#fff!important;color:#000!important;font-family:"Times New Roman",Times,serif!important}
+ #profileScreen.open>.p-main{position:relative!important;display:block!important;width:100%!important;max-width:680px!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:1cm 18px calc(110px + env(safe-area-inset-bottom))!important;overflow:visible!important;background:#fff!important;color:#000!important}
+ #profileScreen .p-identity{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+ #profileScreen .p-avatar-wrap{position:relative!important;display:block!important;order:0!important;top:auto!important;right:auto!important;bottom:auto!important;left:calc(50% - .5cm)!important;transform:translateX(-50%)!important;width:150px!important;height:150px!important;margin:0!important;padding:0!important;z-index:1!important}
+ #profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{display:block!important;width:150px!important;height:150px!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;overflow:hidden!important}
+ #profileScreen .p-avatar{position:absolute!important;inset:0!important;background:#f1eee7!important}
+ #profileScreen .p-avatar span{display:grid!important;place-items:center!important;color:#000!important;background:#f1eee7!important;font-size:42px!important}
+ #profileScreen .p-identity-info{position:relative!important;order:1!important;display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:1cm 0 0!important;padding:0!important;text-align:left!important}
+ #profileScreen .p-identity h2{margin:0!important;padding:0!important;color:#000!important;font:700 25px/1.2 "Times New Roman",Times,serif!important;letter-spacing:0!important;overflow-wrap:anywhere!important}
+ #profileScreen .p-identity-info>p{margin:5px 0 0!important;color:#222!important;font:16px/1.3 "Times New Roman",Times,serif!important}
+ #profileScreen .p-stats{display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;flex-wrap:wrap!important;gap:28px!important;margin:18px 0 0!important;padding:0!important}
+ #profileScreen .p-stats button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-width:58px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#000!important;text-align:left!important}
+ #profileScreen .p-stats b{color:#000!important;font:700 20px/1.1 "Times New Roman",Times,serif!important}
+ #profileScreen .p-stats span{color:#333!important;font:14px/1.2 "Times New Roman",Times,serif!important}
+ #profileScreen .p-more-menu{position:absolute!important;top:0!important;right:.5cm!important;bottom:auto!important;left:auto!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;color:#000!important;font:28px/1 "Times New Roman",Times,serif!important;z-index:10!important;cursor:pointer!important}
+ #profileScreen .p-more-panel{position:absolute!important;top:42px!important;right:.5cm!important;left:auto!important;z-index:20!important;min-width:190px!important;padding:4px 0!important;border:0!important;border-radius:0!important;box-shadow:0 3px 14px #00000018!important;background:#fff!important;color:#000!important}
+ #profileScreen .p-more-panel[hidden]{display:none!important}
+ #profileScreen .p-more-panel button{display:block!important;width:100%!important;margin:0!important;padding:12px 14px!important;border:0!important;border-bottom:1px solid #eee!important;background:#fff!important;color:#000!important;text-align:left!important;font:15px "Times New Roman",Times,serif!important}
+ #profileScreen .p-bio{margin:20px 0 8px!important;padding:0!important;color:#000!important;font:16px/1.5 "Times New Roman",Times,serif!important;white-space:pre-line!important}
+ #profileScreen #pSocials{display:flex!important;gap:16px!important;flex-wrap:wrap!important;margin:8px 0 14px!important}
+ #profileScreen #pSocials a{color:#087b38!important;font:15px/1.3 "Times New Roman",Times,serif!important;text-decoration:underline!important;text-underline-offset:3px!important}
+ #profileScreen .p-actions{display:flex!important;justify-content:flex-start!important;gap:24px!important;margin:12px 0 16px!important;padding:0!important}
+ #profileScreen .p-actions button{flex:0 0 auto!important;min-width:0!important;margin:0!important;padding:8px 0!important;border:0!important;border-bottom:1px solid #888!important;border-radius:0!important;background:transparent!important;color:#000!important;font:16px "Times New Roman",Times,serif!important}
+ #profileScreen .p-tabs{display:flex!important;justify-content:space-between!important;gap:8px!important;margin:14px 0 0!important;padding:0!important;border-bottom:1px solid #ddd!important}
+ #profileScreen .p-tabs button{position:relative!important;flex:1 1 0!important;min-height:46px!important;margin:0!important;padding:10px 4px!important;border:0!important;background:transparent!important;color:#333!important;font:23px/1 "Times New Roman",Times,serif!important}
+ #profileScreen .p-tabs button.active{color:#000!important}
+ #profileScreen .p-tabs button.active:after{content:""!important;position:absolute!important;left:18%!important;right:18%!important;bottom:-1px!important;height:2px!important;background:#c62828!important}
+ #profileScreen .p-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important;width:100%!important;margin:2px 0 0!important;padding:0!important}
+ #profileScreen .p-tile{position:relative!important;display:block!important;min-width:0!important;width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#f3f0e9!important;box-shadow:none!important}
+ #profileScreen .p-tile img,#profileScreen .p-tile video{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+ #profileScreen .p-tile>span:not(.view-count){display:-webkit-box!important;width:100%!important;height:100%!important;padding:9px!important;overflow:hidden!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:4!important;background:#f3f0e9!important;color:#000!important;font:14px/1.35 "Times New Roman",Times,serif!important}
+ #profileScreen .p-empty{grid-column:1/-1!important;padding:34px 12px!important;color:#222!important;font:16px/1.4 "Times New Roman",Times,serif!important;text-align:center!important}
+ #profileScreen .p-sub{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;padding:0 18px calc(110px + env(safe-area-inset-bottom))!important;background:#fff!important;color:#000!important;font-family:"Times New Roman",Times,serif!important}
+ #profileScreen .p-sub[hidden]{display:none!important}
+ #profileScreen .p-sub header{position:relative!important;top:auto!important;background:#fff!important;color:#000!important;box-shadow:none!important}
+ #profileScreen .p-sub button{color:#087b38!important;background:transparent!important;border:0!important}
+ #profileScreen #pStatus{margin:12px 0!important;color:#111!important;font:14px "Times New Roman",Times,serif!important}
+ #profileScreen #pAvatarChange,#profileScreen #pStoryAdd{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ @media(max-width:380px){
+  #profileScreen.open>.p-main{padding-left:14px!important;padding-right:14px!important}
+  #profileScreen .p-avatar-wrap,#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:140px!important;height:140px!important}
+  #profileScreen .p-more-menu{right:.5cm!important}
+ }
+ `;
+ document.head.appendChild(style);
+})();
