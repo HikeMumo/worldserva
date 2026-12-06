@@ -138,3 +138,57 @@ st.textContent += `
 #profileScreen.open{pointer-events:auto!important}
 `;
 })();
+
+/* Final correction: profile controls belong to the scrolling document, never fixed to the viewport. */
+st.textContent += `
+#profileScreen>.p-main{
+ box-sizing:border-box!important;
+ padding:1cm .5cm calc(5cm + 90px + env(safe-area-inset-bottom))!important;
+}
+#profileScreen .p-identity{
+ position:relative!important;
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:space-between!important;
+ gap:12px!important;
+ min-height:160px!important;
+ margin:0!important;
+}
+#profileScreen .p-identity-info{
+ position:static!important;
+ flex:1 1 auto!important;
+ min-width:0!important;
+ padding:0!important;
+ margin:0!important;
+}
+#profileScreen .p-identity h2{
+ margin:0!important;
+ padding:0!important;
+}
+#profileScreen .p-avatar-wrap{
+ position:relative!important;
+ top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ flex:0 0 140px!important;
+ width:140px!important;height:140px!important;
+ margin:0 1cm 0 0!important;
+ transform:none!important;
+ z-index:1!important;
+}
+#profileScreen .p-avatar{
+ position:absolute!important;inset:0!important;
+ width:140px!important;height:140px!important;
+}
+#profileScreen .p-avatar img,
+#profileScreen .p-avatar video,
+#profileScreen .p-avatar span{
+ width:140px!important;height:140px!important;
+ object-fit:cover!important;
+}
+#profileScreen .p-more-menu{
+ position:absolute!important;
+ top:0!important;right:0!important;left:auto!important;bottom:auto!important;
+ width:32px!important;height:36px!important;
+ margin:0!important;transform:none!important;
+ z-index:3!important;
+}
+`;
