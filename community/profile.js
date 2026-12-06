@@ -239,7 +239,7 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
    box-sizing:border-box!important;
    width:calc(150px + 1cm)!important;
    height:calc(150px + 1cm)!important;
-   padding:0 .5cm!important;
+   padding:.5cm!important;
    border:1px solid rgba(0,0,0,.10)!important;
    border-radius:22px!important;
    background:rgba(255,255,255,.38)!important;
