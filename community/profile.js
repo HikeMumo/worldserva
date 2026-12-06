@@ -109,3 +109,6 @@ st.textContent += `
 `;
 st.textContent += "\n/* Profile name positioned with 1 cm clearance from viewport top; only name moves. */\n#profileScreen .p-identity h2{position:relative!important;transform:translateY(-2cm)!important;margin-top:0!important}\n";
 })();
+
+/* Avatar centered horizontally with a slight left bias; enlarged while remaining circular. */
+st.textContent += "\n#profileScreen .p-identity{position:relative!important;min-height:150px!important}\n#profileScreen .p-avatar-wrap{position:absolute!important;left:calc(50% - .35cm)!important;top:0!important;transform:translateX(-50%)!important;flex:0 0 140px!important;width:140px!important;height:140px!important;margin:0!important}\n#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:140px!important;height:140px!important}\n@media(max-width:380px){#profileScreen .p-avatar-wrap{left:calc(50% - .35cm)!important;flex-basis:128px!important;width:128px!important;height:128px!important}#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:128px!important;height:128px!important}}\n";
