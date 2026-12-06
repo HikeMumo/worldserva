@@ -92,6 +92,19 @@ st.textContent += "\n/* 1 cm clear space above profile contents */\n#profileScre
 st.textContent += "\n/* Profile page edge spacing: 1 cm at top, 0.5 cm on remaining sides. */\n#profileScreen>.p-main{padding:1cm 0.5cm 90px!important}\n#profileScreen .p-grid{width:100%!important;margin:0!important}\n#profileScreen .p-tabs{margin:8px 0 0!important;padding:0!important}\n";
 
 st.textContent += "\n/* Updated profile spacing: 3 cm top, 1 cm sides, 5 cm bottom plus nav clearance; larger profile photo. */\n#profileScreen>.p-main{padding:3cm 1cm calc(5cm + 90px + env(safe-area-inset-bottom))!important}\n#profileScreen .p-avatar-wrap{flex:0 0 112px!important;width:112px!important;height:112px!important;margin-right:12px!important;transform:translateX(-12px)!important}\n#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:112px!important;height:112px!important}\n#profileScreen .p-story-bubble{display:none!important}\n#profileScreen .p-grid{width:100%!important;margin:0!important}\n#profileScreen .p-tabs{margin:8px 0 0!important;padding:0!important}\n";
-/* Restore the approved social profile layout and its three-dot control. */
-st.textContent += "\n#profileScreen .p-more-menu{position:fixed!important;top:1cm!important;right:0.5cm!important;left:auto!important;bottom:auto!important;z-index:1001!important;width:32px!important;height:36px!important;margin:0!important;transform:none!important}\n#profileScreen>.p-main{padding-top:3cm!important;padding-left:0.5cm!important;padding-right:0.5cm!important;padding-bottom:calc(5cm + 90px + env(safe-area-inset-bottom))!important}\n";
+/* Final profile layout rules — one authoritative override after legacy styles. */
+st.textContent += `
+#profileScreen{font-family:"Times New Roman",serif!important;background:#fff!important;color:#000!important}
+#profileScreen>.p-main{box-sizing:border-box!important;padding:3cm .5cm calc(5cm + 90px + env(safe-area-inset-bottom))!important}
+#profileScreen .p-identity{align-items:flex-start!important}
+#profileScreen .p-avatar-wrap{position:relative!important;flex:0 0 120px!important;width:120px!important;height:120px!important;margin:0!important;transform:none!important}
+#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{display:block!important;width:120px!important;height:120px!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
+#profileScreen .p-more-menu{position:fixed!important;top:1cm!important;right:.5cm!important;left:auto!important;bottom:auto!important;z-index:1001!important;width:32px!important;height:36px!important;margin:0!important;transform:none!important}
+#profileScreen .p-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important;width:100%!important;margin:0!important;background:transparent!important}
+#profileScreen .p-tile{aspect-ratio:1/1!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#profileScreen .p-tile>img,#profileScreen .p-tile>video{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+#profileScreen .p-tabs{margin:8px 0 0!important;padding:0!important}
+#profileScreen .p-identity h2,#profileScreen .p-identity-info>p,#profileScreen .p-bio,#profileScreen .p-grid,#profileScreen .p-tile{font-family:"Times New Roman",serif!important}
+@media(max-width:380px){#profileScreen>.p-main{padding-left:.5cm!important;padding-right:.5cm!important}#profileScreen .p-avatar-wrap{flex-basis:104px!important;width:104px!important;height:104px!important}#profileScreen .p-avatar,#profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:104px!important;height:104px!important}}
+`;
 })();
