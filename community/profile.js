@@ -192,3 +192,29 @@ st.textContent += `
  z-index:3!important;
 }
 `;
+
+/* Keep avatar and menu together in the normal scrolling profile flow. */
+st.textContent += `
+#profileScreen .p-avatar-wrap{
+ position:relative!important;
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:flex-end!important;
+ flex:0 0 140px!important;
+ width:140px!important;height:140px!important;
+ margin:0 1cm 0 0!important;
+ transform:none!important;
+}
+#profileScreen .p-avatar-wrap .p-avatar{
+ position:absolute!important;inset:0!important;
+}
+#profileScreen .p-more-menu{
+ position:static!important;
+ display:grid!important;
+ margin:0!important;
+ flex:0 0 32px!important;
+ width:32px!important;height:36px!important;
+ transform:none!important;
+ z-index:3!important;
+}
+`;
