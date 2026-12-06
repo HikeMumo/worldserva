@@ -14,9 +14,6 @@ permissions:
 jobs:
   backend-tests:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,9 +21,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
-        run: npm install
-      - name: Run backend tests
-        run: npm test
+      - name: Install backend dependencies
+        run: npm --prefix backend install
+      - name: Run all backend and frontend tests from repository root
+        run: node --test backend/test/*.test.mjs
+        env:
+          WORLDSERVA_ALLOWED_ORIGINS: https://example.com,https://worldwide-serva.onrender.com,https://worldwideserva.onrender.com
       - name: Check production dependencies for known vulnerabilities
-        run: npm audit --omit=dev
+        run: npm --prefix backend audit --omit=dev
