@@ -1,0 +1,55 @@
+/* WORLDSERVA shared visual system — clean, warm, accessible and mobile-first */
+:root{--ws-paper:#fffdf5;--ws-white:#fff;--ws-ink:#000;--ws-muted:#514d45;--ws-green:#16834a;--ws-red:#b42323;--ws-rule:#e6e0d5}
+html,body,body *{font-family:"Times New Roman",Times,serif!important}
+html,body{color:var(--ws-ink)}
+button,a,input,textarea,select{font-family:"Times New Roman",Times,serif!important}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ws-green)!important;outline-offset:3px!important}
+::selection{background:#d9eadf;color:#000}
+/* Account access */
+body:has(.shell){background:var(--ws-paper)!important;color:#000!important}
+body:has(.shell) .shell{width:min(100%,430px)!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body:has(.shell) .brand{color:#000!important;letter-spacing:.2px!important;font-weight:700!important}
+body:has(.shell) .sub{color:#302d28!important}
+body:has(.shell) label{color:#000!important;font-size:13px!important}
+body:has(.shell) input{background:transparent!important;border:0!important;border-bottom:1px solid #bdb6a9!important;border-radius:0!important;color:#000!important;box-shadow:none!important}
+body:has(.shell) input:focus{border-bottom:2px solid var(--ws-green)!important;box-shadow:none!important}
+body:has(.shell) .tabs{background:transparent!important;border:0!important;box-shadow:none!important}
+body:has(.shell) .tabs button,body:has(.shell) .tabs button.active{background:transparent!important;border:0!important;color:#000!important}
+body:has(.shell) .tabs button.active{text-decoration:underline!important;text-underline-offset:6px!important}
+body:has(.shell) #submitButton{background:transparent!important;border:0!important;color:var(--ws-green)!important;box-shadow:none!important}
+body:has(.shell) .status{color:#000!important}
+body:has(.shell) .status[data-kind=error]{color:var(--ws-red)!important}
+body:has(.shell) .status[data-kind=success]{color:var(--ws-green)!important}
+/* Community shell: retain full-screen media, make all navigation and utility surfaces light */
+body:has(.feed){background:var(--ws-paper)!important;color:#000!important}
+body:has(.feed) .top{background:var(--ws-paper)!important;color:#000!important;box-shadow:0 1px 0 #e9e3d8!important}
+body:has(.feed) .header-main .brand,body:has(.feed) .menu-toggle,body:has(.feed) .search{color:#000!important;text-shadow:none!important}
+body:has(.feed) .brand-globe{color:#000!important;filter:none!important}
+body:has(.feed) .top .tabs button{color:#514d45!important;text-shadow:none!important}
+body:has(.feed) .top .tabs button.active{color:#000!important;font-weight:700!important}
+body:has(.feed) .top .tabs button.active:after{background:#000!important}
+body:has(.feed) .service-menu{background:var(--ws-paper)!important;color:#000!important;border:0!important;border-radius:0!important;box-shadow:0 8px 24px #0002!important}
+body:has(.feed) .service-menu .menu-heading,body:has(.feed) .service-menu .menu-heading button,body:has(.feed) .service-menu a{color:#000!important;border-color:var(--ws-rule)!important}
+body:has(.feed) .bottom{background:var(--ws-paper)!important;border-top:1px solid var(--ws-rule)!important}
+body:has(.feed) .bottom a,body:has(.feed) .bottom button{color:#000!important;text-shadow:none!important}
+body:has(.feed) .bottom .create{color:var(--ws-green)!important;border:0!important;background:transparent!important}
+body:has(.feed) .empty{background:var(--ws-paper)!important;color:#000!important}
+body:has(.feed) .empty-globe{color:#000!important;opacity:.18!important}
+body:has(.feed) .composer,body:has(.feed) .comment-panel,body:has(.feed) .profile-screen{background:var(--ws-paper)!important;color:#000!important;border-radius:0!important;box-shadow:none!important}
+body:has(.feed) .composer header,body:has(.feed) .comment-panel header{border-color:var(--ws-rule)!important}
+body:has(.feed) .composer textarea,body:has(.feed) .comment-panel input{font-family:"Times New Roman",Times,serif!important;background:transparent!important;color:#000!important;border-color:#bdb6a9!important}
+body:has(.feed) .profile-screen{font-family:"Times New Roman",Times,serif!important}
+body:has(.feed) .profile-screen,body:has(.feed) .profile-screen *{font-family:"Times New Roman",Times,serif!important}
+body:has(.feed) .profile-screen .p-head,body:has(.feed) .profile-screen .p-sub header{background:var(--ws-paper)!important;color:#000!important;box-shadow:none!important;border-bottom:1px solid var(--ws-rule)!important}
+body:has(.feed) .profile-screen .p-actions button,body:has(.feed) .profile-screen #pInsights button,body:has(.feed) .profile-screen #pSettingsPage button{background:transparent!important;color:#000!important;border:0!important;border-bottom:1px solid var(--ws-rule)!important;border-radius:0!important}
+body:has(.feed) .profile-screen .p-stats span,body:has(.feed) .profile-screen .p-identity-info>p{color:#514d45!important}
+body:has(.feed) .profile-screen .p-bio,body:has(.feed) .profile-screen .p-identity h2{color:#000!important}
+body:has(.feed) .profile-screen .p-tabs{border-color:var(--ws-rule)!important}
+body:has(.feed) .profile-screen .p-tabs button{color:#514d45!important}
+body:has(.feed) .profile-screen .p-tabs button.active{color:#000!important}
+body:has(.feed) .profile-screen .p-tabs button.active:after{background:#000!important}
+body:has(.feed) .profile-screen .p-grid{background:transparent!important}
+body:has(.feed) .profile-screen .p-tile>span:not(.view-count){background:#f3efe6!important;color:#000!important}
+body:has(.feed) .back-white{color:var(--ws-green)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
