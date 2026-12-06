@@ -199,3 +199,24 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  `;
  document.head.appendChild(style);
 })();
+
+
+/* WORLDSERVA final profile colour correction — overrides all earlier profile palettes. */
+(()=>{
+ const s=document.createElement("style");
+ s.id="worldserva-profile-colour-lock";
+ s.textContent=`
+  html:has(body.worldserva-profile-page),body.worldserva-profile-page,#profileScreen.open,#profileScreen.open>.p-main,#profileScreen .p-sub{color-scheme:light!important;background:#fff!important;color:#000!important}
+  #profileScreen.open *{font-family:"Times New Roman",Times,serif!important;color:#000!important;background-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
+  #profileScreen.open .p-main,#profileScreen.open .p-sub,#profileScreen.open .p-more-panel,#profileScreen.open .p-more-panel button,#profileScreen.open .p-sub header{background:#fff!important;color:#000!important}
+  #profileScreen.open .p-avatar,#profileScreen.open .p-avatar span{background:#f2f0e9!important;color:#000!important}
+  #profileScreen.open .p-tile,#profileScreen.open .p-tile>span:not(.view-count){background:#f2f0e9!important;color:#000!important}
+  #profileScreen.open input,#profileScreen.open textarea,#profileScreen.open select{background:#fff!important;color:#000!important;border-color:#d8d3c9!important}
+  #profileScreen.open a,#profileScreen.open #pSocials a,#profileScreen.open .p-sub button{color:#087b38!important}
+  #profileScreen.open .p-tabs button.active:after{background:#c62828!important}
+  #profileScreen.open .p-more-menu,#profileScreen.open .p-more-panel button,#profileScreen.open .p-actions button,#profileScreen.open .p-tabs button{color:#000!important}
+  #profileScreen.open .p-tabs,#profileScreen.open .p-actions{border-color:#ded8cc!important}
+  #profileScreen.open .p-empty,#profileScreen.open #pStatus{color:#000!important}
+ `;
+ document.head.appendChild(s);
+})();
