@@ -172,3 +172,27 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  `;
  document.head.appendChild(style);
 })();
+
+
+/* Restore the established WORLDSERVA Community palette on the social profile. */
+(()=>{const s=document.createElement("style");s.id="worldserva-profile-community-colors";s.textContent=`
+html:has(body.worldserva-profile-page),html:has(body.worldserva-profile-page) body,body.worldserva-profile-page,#profileScreen,#profileScreen.open,#profileScreen.open>.p-main,#profileScreen .p-sub{background:#000!important;color:#fff!important;color-scheme:dark!important}
+#profileScreen,#profileScreen *{font-family:"Times New Roman",Times,serif!important}
+#profileScreen .p-identity h2,#profileScreen .p-identity-info>p,#profileScreen .p-bio,#profileScreen .p-stats button,#profileScreen .p-stats b,#profileScreen .p-stats span,#profileScreen #pStatus,#profileScreen .p-empty,#profileScreen .p-sub,#profileScreen .p-sub header{color:#fff!important}
+#profileScreen .p-avatar,#profileScreen .p-avatar span{background:#171717!important;color:#fff!important}
+#profileScreen .p-more-menu{color:#fff!important}
+#profileScreen .p-more-panel,#profileScreen .p-more-panel button{background:#111!important;color:#fff!important}
+#profileScreen .p-more-panel button{border-bottom:1px solid #ffffff20!important}
+#profileScreen #pSocials a,#profileScreen .p-sub button{color:#25d5e8!important}
+#profileScreen .p-actions button{background:transparent!important;color:#fff!important;border-color:#ffffff65!important}
+#profileScreen .p-tabs{border-bottom:1px solid #ffffff30!important}
+#profileScreen .p-tabs button{background:transparent!important;color:#ffffffb8!important}
+#profileScreen .p-tabs button.active{color:#fff!important}
+#profileScreen .p-tabs button.active:after{background:#fe2c55!important}
+#profileScreen .p-grid{background:#000!important}
+#profileScreen .p-tile{background:#111!important}
+#profileScreen .p-tile>span:not(.view-count){background:#171717!important;color:#fff!important}
+#profileScreen .p-sub input:not([type=checkbox]),#profileScreen .p-sub textarea{background:#111!important;color:#fff!important;border:1px solid #ffffff35!important}
+#profileScreen .p-member{border-bottom:1px solid #ffffff25!important}
+#profileScreen .p-more-panel{box-shadow:0 8px 24px #000b!important}
+`;document.head.appendChild(s);})();
