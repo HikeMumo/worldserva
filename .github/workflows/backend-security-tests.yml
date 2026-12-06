@@ -1,0 +1,32 @@
+name: Backend security tests
+
+on:
+  push:
+    branches:
+      - worldserva-from-scratch
+  pull_request:
+    branches:
+      - worldserva-from-scratch
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Run backend tests
+        run: npm test
+      - name: Check production dependencies for known vulnerabilities
+        run: npm audit --omit=dev
