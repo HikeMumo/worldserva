@@ -231,7 +231,8 @@ export function createApp(engine = null, marketData = fetchTraderMadeQuotes, aut
 
     const user = await authenticateUser(req);
     if (!user || typeof user.id !== "string" || !user.id) {
-      security.recordAuthFailure(req);
+      // Do not penalize visitors while the upstream authentication provider is unconfigured.
+      if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) security.recordAuthFailure(req);
       return send(res, 401, { ok: false, error: "A valid WORLDSERVA member session is required." });
     }
     security.recordAuthSuccess(req);
