@@ -53,3 +53,66 @@ body:has(.feed) .profile-screen .p-grid{background:transparent!important}
 body:has(.feed) .profile-screen .p-tile>span:not(.view-count){background:#f3efe6!important;color:#000!important}
 body:has(.feed) .back-white{color:var(--ws-green)!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Community-only monochrome override. Keep the member profile overlay unchanged. */
+body:has(.feed),body:has(.feed) html,body:has(.feed) .feed,
+body:has(.feed) .top,body:has(.feed) header.top,
+body:has(.feed) nav.bottom,body:has(.feed) .bottom,
+body:has(.feed) .empty,body:has(.feed) .service-menu,
+body:has(.feed) .composer,body:has(.feed) .comment-panel,
+body:has(.feed) .create-menu,body:has(.feed) .create-menu-inner,
+body:has(.feed) .camera-choice,body:has(.feed) .camera-choice-inner,
+body:has(.feed) .camera-screen,body:has(.feed) .camera-tools,
+body:has(.feed) .camera-top,body:has(.feed) .editor-toolbar {
+  background:#000!important;
+  background-color:#000!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+body:has(.feed) .top *,body:has(.feed) nav.bottom *,
+body:has(.feed) .bottom *,body:has(.feed) .service-menu *,
+body:has(.feed) .composer *,body:has(.feed) .comment-panel *,
+body:has(.feed) .create-menu *,body:has(.feed) .camera-choice *,
+body:has(.feed) .camera-screen *,body:has(.feed) .editor-toolbar * {
+  color:#fff!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+body:has(.feed) nav.bottom a,body:has(.feed) nav.bottom button,
+body:has(.feed) .bottom a,body:has(.feed) .bottom button,
+body:has(.feed) .bottom .symbol,body:has(.feed) .header-main .menu-toggle,
+body:has(.feed) .header-main .search,body:has(.feed) .brand-globe,
+body:has(.feed) .top .tabs button {
+  background:transparent!important;
+  color:#fff!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body:has(.feed) .top .tabs button.active:after {
+  background:#fff!important;
+}
+body:has(.feed) .bottom .create {
+  background:transparent!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+}
+body:has(.feed) .composer textarea,
+body:has(.feed) .composer input,
+body:has(.feed) .composer select,
+body:has(.feed) .comment-panel input {
+  background:#000!important;
+  color:#fff!important;
+  border:0!important;
+  border-bottom:1px solid #fff!important;
+}
+body:has(.feed) .composer textarea::placeholder,
+body:has(.feed) .composer input::placeholder,
+body:has(.feed) .comment-panel input::placeholder {
+  color:#fff!important;
+  opacity:.75!important;
+}
