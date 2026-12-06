@@ -386,3 +386,53 @@ html,body{overflow:hidden!important;touch-action:auto!important}
 .post-actions{bottom:calc(82px + env(safe-area-inset-bottom))!important}
 @media(max-width:360px){.post-actions{bottom:calc(82px + env(safe-area-inset-bottom))!important}}
 </style>
+
+
+<style id="worldserva-top-bottom-pure-black-final">
+/* Explicitly cover the complete top and bottom bars, including safe-area regions. */
+html,body {background:#000!important;color:#fff!important}
+header.top,.top {
+  background:#000!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.top::before,.top::after,.header-main::before,.header-main::after {
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+.top *,.header-main *,.top .tabs button {
+  color:#fff!important;
+}
+nav.bottom,.bottom {
+  background:#000!important;
+  background-color:#000!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:0!important;
+  box-shadow:none!important;
+}
+nav.bottom::before,nav.bottom::after,.bottom::before,.bottom::after,
+.bottom>.create::before,.bottom>.create::after {
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+nav.bottom>a,nav.bottom>button,.bottom>a,.bottom>button,
+.bottom .symbol,.bottom span {
+  background:transparent!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.bottom>.create {
+  background:transparent!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+</style>
