@@ -287,3 +287,68 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  `;
  document.head.appendChild(style);
 })();
+
+
+/* Correct avatar card geometry: image in normal flow, equal 0.5cm inset on every side,
+   and a separate 0.5cm gap between the card and the profile name. */
+(()=>{
+ const s=document.createElement("style");
+ s.id="worldserva-avatar-card-measured-layout";
+ s.textContent=`
+  #profileScreen .p-identity{align-items:stretch!important}
+  #profileScreen .p-avatar-wrap{
+   position:relative!important;
+   display:flex!important;
+   align-items:center!important;
+   justify-content:center!important;
+   box-sizing:content-box!important;
+   width:150px!important;
+   height:150px!important;
+   padding:.5cm!important;
+   margin:0!important;
+   top:auto!important;
+   right:auto!important;
+   bottom:auto!important;
+   left:calc(50% - .5cm)!important;
+   transform:translateX(-50%)!important;
+   border:1px solid rgba(0,0,0,.10)!important;
+   border-radius:22px!important;
+   background:rgba(255,255,255,.38)!important;
+   -webkit-backdrop-filter:blur(12px)!important;
+   backdrop-filter:blur(12px)!important;
+   box-shadow:0 8px 24px rgba(0,0,0,.08)!important;
+  }
+  #profileScreen .p-avatar{
+   position:relative!important;
+   inset:auto!important;
+   flex:0 0 150px!important;
+   width:150px!important;
+   height:150px!important;
+   margin:0!important;
+  }
+  #profileScreen .p-avatar img,
+  #profileScreen .p-avatar video,
+  #profileScreen .p-avatar span{
+   width:150px!important;height:150px!important;
+  }
+  #profileScreen .p-identity-info{
+   position:relative!important;
+   margin:.5cm 0 0!important;
+  }
+  @media(max-width:380px){
+   #profileScreen .p-avatar-wrap{
+    width:140px!important;height:140px!important;
+    padding:.5cm!important;
+   }
+   #profileScreen .p-avatar{
+    flex-basis:140px!important;width:140px!important;height:140px!important;
+   }
+   #profileScreen .p-avatar img,
+   #profileScreen .p-avatar video,
+   #profileScreen .p-avatar span{
+    width:140px!important;height:140px!important;
+   }
+  }
+ `;
+ document.head.appendChild(s);
+})();
