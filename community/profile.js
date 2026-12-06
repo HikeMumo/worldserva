@@ -88,3 +88,4 @@ window.WORLDSERVA_OPEN_PROFILE=openProfile;
 document.getElementById("profileNav")?.addEventListener("click",e=>{e.preventDefault();openProfile(c.getUser()?.id);});
 const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeout(()=>openProfile(route[1]),300);
 })();
+st.textContent += "\n/* 1 cm clear space above profile contents */\n#profileScreen>.p-main{padding-top:1cm!important}\n";
