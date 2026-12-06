@@ -422,7 +422,7 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  #profileScreen .p-brandbar .p-more-menu{position:absolute!important;top:50%!important;right:0!important;left:auto!important;transform:translateY(-50%)!important;width:38px!important;height:42px!important;color:#000!important;font-size:30px!important}
  #profileScreen .p-brandbar .p-more-panel{position:absolute!important;top:48px!important;right:0!important;left:auto!important;z-index:50!important}
  #profileScreen .p-identity{display:flex!important;flex-direction:column!important;align-items:stretch!important;margin:28px 0 0!important}
- #profileScreen .p-avatar-wrap{display:flex!important;justify-content:flex-start!important;align-items:center!important;width:calc(100% + 36px - 1cm)!important;min-height:calc(150px + 1cm)!important;height:auto!important;margin:0 0 0 -18px!important;padding:.5cm!important;box-sizing:border-box!important}
+ #profileScreen .p-avatar-wrap{display:flex!important;justify-content:flex-start!important;align-items:center!important;width:calc(100% + 36px - 1cm)!important;min-height:calc(150px + 1cm)!important;height:auto!important;margin:0 0 0 calc(.5cm - 18px)!important;padding:.5cm!important;box-sizing:border-box!important}
  #profileScreen .p-avatar{position:relative!important;inset:auto!important;flex:0 0 150px!important;width:150px!important;height:150px!important}
  #profileScreen .p-avatar img,#profileScreen .p-avatar video,#profileScreen .p-avatar span{width:150px!important;height:150px!important}
  #profileScreen .p-identity-info{width:100%!important;max-width:none!important;margin:.5cm 0 0!important;padding:0!important}
