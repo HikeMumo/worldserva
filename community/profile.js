@@ -96,3 +96,7 @@ st.textContent += "\n/* Updated profile spacing: 3 cm top, 1 cm sides, 5 cm bott
 
 /* Three-dot profile menu: fixed at the top-right, 1 cm from both screen edges. */
 #profileScreen .p-more-menu{position:fixed!important;top:1cm!important;right:1cm!important;left:auto!important;bottom:auto!important;z-index:1001!important;width:32px!important;height:36px!important;margin:0!important;transform:none!important}
+
+/* Final profile edge spacing: 0.5 cm left/right; menu 1 cm from top and 0.5 cm from right. */
+#profileScreen>.p-main{padding-left:0.5cm!important;padding-right:0.5cm!important}
+#profileScreen .p-more-menu{top:1cm!important;right:0.5cm!important}
