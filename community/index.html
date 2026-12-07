@@ -484,3 +484,14 @@ nav.top .tabs button.active::after,
 <script id="worldserva-active-category-tab-state">
 (()=>{const tabs=[...document.querySelectorAll('.top .tabs [data-tab]')];if(!tabs.length)return;function sync(){tabs.forEach(b=>{const active=b.classList.contains('active');b.setAttribute('aria-pressed',String(active));});}tabs.forEach(b=>b.addEventListener('click',()=>{requestAnimationFrame(sync);}));sync();})();
 </script>
+
+<style id="worldserva-right-action-icons-compact-v2">
+/* Compact the right-side community action rail: icon glyphs, labels, counts, and profile avatar. */
+.post-actions{right:8px!important;gap:8px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
+.post-actions button{min-width:28px!important;min-height:26px!important;width:auto!important;height:auto!important;padding:0!important;font-size:8px!important;line-height:10px!important;gap:1px!important}
+.post-actions .glyph{font-size:16px!important;line-height:18px!important;font-family:Arial,sans-serif!important}
+.post-actions .open-profile{margin-bottom:2px!important}
+.post-actions .open-profile .avatar{width:30px!important;height:30px!important;flex-basis:30px!important;padding:1px!important;border-width:1px!important}
+.post-actions .save .glyph svg{width:16px!important;height:16px!important}
+@media(max-width:360px){.post-actions{right:5px!important;gap:7px!important}.post-actions button{min-width:26px!important;min-height:24px!important}.post-actions .glyph{font-size:15px!important}}
+</style>
