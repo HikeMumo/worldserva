@@ -354,6 +354,251 @@ nav.bottom .icon,nav.bottom svg,.bottom .icon,.bottom svg,
   background:#000!important;color:#fff!important;
 }
 </style>
+<style id="worldserva-feed-scroll-unblocked">
+/* Restore reliable vertical swipe/scroll on mobile: fixed viewport feed, explicit scrollable stack. */
+html,body{overflow:hidden!important;touch-action:auto!important}
+.feed#feed{position:fixed!important;top:calc(108px + env(safe-area-inset-top))!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;left:0!important;right:0!important;height:auto!important;width:100%!important;max-width:none!important;transform:none!important;padding:0!important;margin:0!important;display:block!important;overflow-y:scroll!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior-y:auto!important;scroll-snap-type:none!important;scrollbar-width:none!important}
+.feed#feed>.post{display:block!important;position:relative!important;height:calc(100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;min-height:calc(100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:none!important;width:100%!important;flex:none!important;overflow:hidden!important;scroll-snap-align:none!important;scroll-snap-stop:normal!important;margin:0!important}
+.feed#feed>.post .media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+</style>
+<style id="worldserva-scroll-viewport-final">
+/* Mobile feed stack: each item matches the actual scroll viewport; allow swipe on media and text. */
+.feed#feed{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior-y:contain!important;scroll-snap-type:none!important}
+.feed#feed>.post{height:100%!important;min-height:100%!important;max-height:none!important;flex:none!important;touch-action:pan-y!important;scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+.feed#feed>.post .media{touch-action:pan-y!important;pointer-events:auto!important}
+.feed#feed>.post .caption-panel{touch-action:pan-y!important}
+.feed#feed>.post .caption{touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+</style>
+<style id="worldserva-action-rail-lowered">
+/* Lower the right-side profile and engagement controls slightly without changing their spacing or size. */
+.post-actions{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){.post-actions{bottom:calc(82px + env(safe-area-inset-bottom))!important}}
+</style>
+<style id="worldserva-top-bottom-pure-black-final">
+/* Explicitly cover the complete top and bottom bars, including safe-area regions. */
+html,body {background:#000!important;color:#fff!important}
+header.top,.top {
+  background:#000!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.top::before,.top::after,.header-main::before,.header-main::after {
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+.top *,.header-main *,.top .tabs button {
+  color:#fff!important;
+}
+nav.bottom,.bottom {
+  background:#000!important;
+  background-color:#000!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:0!important;
+  box-shadow:none!important;
+}
+nav.bottom::before,nav.bottom::after,.bottom::before,.bottom::after,
+.bottom>.create::before,.bottom>.create::after {
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+nav.bottom>a,nav.bottom>button,.bottom>a,.bottom>button,
+.bottom .symbol,.bottom span {
+  background:transparent!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.bottom>.create {
+  background:transparent!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+</style>
+<style id="worldserva-active-category-tab-visibility">
+/* Keep the selected feed category unmistakably visible after every tap. */
+nav.top .tabs button,
+.top nav.tabs button {
+  color:#d0d0d0!important;
+  -webkit-text-fill-color:#d0d0d0!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+nav.top .tabs button.active,
+.top nav.tabs button.active,
+nav.top .tabs button[aria-pressed="true"],
+.top nav.tabs button[aria-pressed="true"] {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-weight:700!important;
+  text-shadow:0 0 1px #fff!important;
+}
+nav.top .tabs button.active::after,
+.top nav.tabs button.active::after {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;
+  bottom:1px!important;
+  width:34px!important;
+  height:4px!important;
+  transform:translateX(-50%)!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+</style>
+<style id="worldserva-right-action-icons-compact-v2">
+/* Compact the right-side community action rail: icon glyphs, labels, counts, and profile avatar. */
+.post-actions{right:8px!important;gap:8px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
+.post-actions button{min-width:28px!important;min-height:26px!important;width:auto!important;height:auto!important;padding:0!important;font-size:8px!important;line-height:10px!important;gap:1px!important}
+.post-actions .glyph{font-size:16px!important;line-height:18px!important;font-family:Arial,sans-serif!important}
+.post-actions .open-profile{margin-bottom:2px!important}
+.post-actions .open-profile .avatar{width:30px!important;height:30px!important;flex-basis:30px!important;padding:1px!important;border-width:1px!important}
+.post-actions .save .glyph svg{width:16px!important;height:16px!important}
+@media(max-width:360px){.post-actions{right:5px!important;gap:7px!important}.post-actions button{min-width:26px!important;min-height:24px!important}.post-actions .glyph{font-size:15px!important}}
+</style>
+<style id="worldserva-author-info-transparent-and-balanced-actions">
+/* Make poster identity sit directly over the post with no blocking card. */
+.feed#feed>.post .post-footer,
+.feed#feed>.post .post-author,
+.feed#feed>.post .post-meta{
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.feed#feed>.post .post-footer{padding:0!important;width:max-content!important;max-width:calc(100% - 90px)!important}
+.feed#feed>.post .post-author,.feed#feed>.post .post-meta{padding:0!important}
+/* Bring action icons back to a small-but-comfortable size. */
+.post-actions{right:8px!important;gap:11px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
+.post-actions button{min-width:34px!important;min-height:32px!important;font-size:9px!important;line-height:11px!important;gap:2px!important;padding:0!important}
+.post-actions .glyph{font-size:22px!important;line-height:24px!important}
+.post-actions .open-profile{margin-bottom:3px!important}
+.post-actions .open-profile .avatar{width:38px!important;height:38px!important;flex-basis:38px!important;padding:1px!important;border-width:1.5px!important}
+.post-actions .save .glyph svg{width:20px!important;height:20px!important}
+@media(max-width:360px){.post-actions{right:5px!important;gap:9px!important}.post-actions button{min-width:32px!important;min-height:30px!important}.post-actions .glyph{font-size:20px!important;line-height:22px!important}.post-actions .open-profile .avatar{width:35px!important;height:35px!important;flex-basis:35px!important}}
+</style>
+<style id="worldserva-poster-info-card-hard-removal">
+/* Hard-remove any poster identity backdrop, including inherited layers and pseudo-elements. */
+.feed#feed>.post .post-footer,
+.feed#feed>.post .post-footer *,
+.feed#feed>.post .post-author,
+.feed#feed>.post .post-author *,
+.feed#feed>.post .post-meta,
+.feed#feed>.post .post-meta *{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+ filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.feed#feed>.post .post-footer::before,.feed#feed>.post .post-footer::after,
+.feed#feed>.post .post-author::before,.feed#feed>.post .post-author::after,
+.feed#feed>.post .post-meta::before,.feed#feed>.post .post-meta::after{
+ content:none!important;display:none!important;background:none!important;box-shadow:none!important;
+}
+.feed#feed>.post:not(.post-text-only) .post-footer{width:auto!important;max-width:calc(100% - 92px)!important;padding:0!important}
+</style>
+<style id="worldserva-hide-post-format-indicators">
+/* Keep the feed content visually format-neutral: no Text/Video type badges or markers. */
+.feed#feed>.post .post-type-indicator,
+.feed#feed>.post .media-type-indicator,
+.feed#feed>.post .video-indicator,
+.feed#feed>.post .text-indicator,
+.feed#feed>.post .post-kind-label,
+.feed#feed>.post .media-type-label,
+.feed#feed>.post .post-type-badge,
+.feed#feed>.post .content-type-badge,
+.feed#feed>.post .video-badge,
+.feed#feed>.post .text-badge,
+.feed#feed>.post [data-media-type-label],
+.feed#feed>.post [data-post-type-label] {display:none!important;visibility:hidden!important}
+</style>
+<style id="worldserva-one-post-per-swipe-feed">
+/* Each swipe advances exactly one complete feed item within the visible feed viewport. */
+.feed#feed{
+ position:absolute!important;top:calc(108px + env(safe-area-inset-top))!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;left:0!important;right:0!important;width:100%!important;height:auto!important;
+ padding:0!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ scroll-snap-type:y mandatory!important;scroll-padding:0!important;overscroll-behavior-y:contain!important;
+ -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+}
+.feed#feed>.post{
+ position:relative!important;display:block!important;width:100%!important;
+ height:100%!important;min-height:100%!important;max-height:100%!important;
+ margin:0!important;overflow:hidden!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;
+}
+.feed#feed>.post .post-text-only .caption-panel,
+.feed#feed>.post.post-text-only .caption-panel{
+ top:18%!important;bottom:calc(90px + env(safe-area-inset-bottom))!important;left:16px!important;right:76px!important;
+ max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;
+}
+.feed#feed>.post .caption{max-height:none!important;overflow:visible!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+</style>
+<style id="worldserva-hide-category-video-title-fix">.top .category-title{display:none!important;visibility:hidden!important}</style>
+<style id="worldserva-profile-feed-isolation-final">
+/* Keep profile view separate from the Community feed; neutralize feed author badge geometry. */
+body.worldserva-profile-page #feed,
+body.worldserva-profile-page .top,
+body.worldserva-profile-page nav.bottom,
+body.worldserva-profile-page .create-menu,
+body.worldserva-profile-page .composer,
+body.worldserva-profile-page .comment-panel { display:none!important; visibility:hidden!important; pointer-events:none!important; }
+body.worldserva-profile-page #profileScreen { display:block!important; position:fixed!important; inset:0!important; z-index:20000!important; width:100vw!important; height:100dvh!important; max-height:100dvh!important; overflow-y:auto!important; overflow-x:hidden!important; background:#000!important; color:#fff!important; }
+body.worldserva-profile-page #profileScreen:not(.open){display:none!important;}
+body.worldserva-profile-page #profileScreen .p-main { min-height:100dvh!important; padding-bottom:calc(80px + env(safe-area-inset-bottom))!important; background:#000!important; color:#fff!important; }
+body.worldserva-profile-page #profileScreen .p-head { display:none!important; }
+body.worldserva-profile-page #profileScreen .p-avatar-wrap { border-radius:22px!important; }
+body.worldserva-profile-page #profileScreen .p-avatar, body.worldserva-profile-page #profileScreen .p-avatar img, body.worldserva-profile-page #profileScreen .p-avatar video, body.worldserva-profile-page #profileScreen .p-avatar span { border-radius:50%!important; }
+body.worldserva-profile-page #profileScreen .p-grid { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+body.worldserva-profile-page #profileScreen .p-tile { overflow:hidden!important; }
+/* Poster avatar in the feed: circular image, no square frame/card treatment. */
+#feed .post-author .avatar, #feed .post-actions .open-profile .avatar { border-radius:50%!important; background:transparent!important; border:0!important; box-shadow:none!important; }
+#feed .post-author, #feed .post-meta, #feed .post-footer { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
+#feed .post-type-indicator,#feed .media-type-indicator,#feed .video-indicator,#feed .text-indicator,#feed .post-kind-label,#feed .media-type-label,#feed .post-type-badge,#feed .content-type-badge,#feed .video-badge,#feed .text-badge,[data-media-type-label],[data-post-type-label] {display:none!important;visibility:hidden!important;}
+</style>
+<style id="worldserva-feed-post-ad-layout-repair">
+/* Feed repair: one snap-aligned post per viewport; content zones never overlap. */
+#feed{padding-top:0!important;scroll-padding-top:0!important;scroll-snap-type:y mandatory!important}
+#feed>.post{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;position:relative!important}
+#feed>.post .media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#feed>.post:after{pointer-events:none!important}
+#feed>.post .caption-panel{position:absolute!important;z-index:3!important;left:14px!important;right:78px!important;top:auto!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important;max-height:46dvh!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:10px!important;overflow:hidden!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;color:#fff!important;text-shadow:0 1px 3px #000!important}
+#feed>.post.post-text-only .caption-panel{top:calc(108px + env(safe-area-inset-top))!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;right:78px!important;max-height:none!important;justify-content:space-between!important;padding:14px!important;overflow:hidden!important;background:#171717!important;border-radius:0!important;text-shadow:none!important}
+#feed>.post .caption{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;margin:0!important;padding:0 0 8px!important;font:17px/1.48 "Times New Roman",Times,serif!important;color:#fff!important;text-shadow:inherit!important}
+#feed>.post.post-text-only .caption{font-size:clamp(17px,4.5vw,22px)!important;line-height:1.55!important}
+#feed>.post .post-footer{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;flex:0 0 auto!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;color:#fff!important}
+#feed>.post .post-author{display:flex!important;align-items:center!important;gap:8px!important;min-height:32px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;font:700 14px/1.2 "Times New Roman",Times,serif!important}
+#feed>.post .post-author .avatar{width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:50%!important;object-fit:cover!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#feed>.post .post-author .author-name{display:inline!important;max-width:min(52vw,230px)!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#feed>.post .post-author .follow{flex:0 0 auto!important;padding:5px 9px!important;border:1px solid #fff!important;border-radius:4px!important;background:#0008!important;color:#fff!important;font:12px "Times New Roman",Times,serif!important}
+#feed>.post .post-meta{display:block!important;margin:0 0 0 40px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;font:11px/1.2 "Times New Roman",Times,serif!important;text-shadow:0 1px 3px #000!important;opacity:.88!important}
+#feed>.post .post-actions{position:absolute!important;z-index:5!important;right:10px!important;bottom:calc(94px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:13px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+#feed>.post .post-actions button{min-width:44px!important;min-height:44px!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;background:transparent!important;border:0!important;color:#fff!important;font:12px "Times New Roman",Times,serif!important;text-shadow:0 1px 3px #000!important}
+#feed>.post .post-actions .glyph{font:28px/1 Arial,sans-serif!important}
+#feed>.post .post-actions .open-profile .avatar{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;object-fit:cover!important;padding:0!important;border:2px solid #fff!important;background:transparent!important;box-shadow:none!important}
+#feed>.post .post-actions .open-profile:after{display:none!important;content:none!important}
+#feed>.post .post-actions .like.liked{color:#ff456d!important}
+#feed>.post .post-type-indicator,#feed>.post .media-type-indicator,#feed>.post .video-indicator,#feed>.post .text-indicator,#feed>.post .post-kind-label,#feed>.post .media-type-label,#feed>.post .post-type-badge,#feed>.post .content-type-badge,#feed>.post .video-badge,#feed>.post .text-badge{display:none!important}
+#feed>.post.post-ad .ad-label{position:absolute!important;z-index:5!important;top:calc(120px + env(safe-area-inset-top))!important;left:14px!important;right:auto!important;padding:4px 8px!important;background:#0009!important;border:0!important;border-radius:2px!important;color:#fff!important;font:12px "Times New Roman",Times,serif!important}
+#feed>.post.post-ad .ad-content{position:absolute!important;z-index:4!important;left:14px!important;right:78px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;gap:8px!important;max-height:38dvh!important;overflow:auto!important;padding:14px!important;background:#000b!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-family:"Times New Roman",Times,serif!important}
+#feed>.post.post-ad .ad-title{font-size:20px!important;line-height:1.25!important;color:#fff!important}
+#feed>.post.post-ad .ad-body{margin:0!important;font-size:16px!important;line-height:1.45!important;overflow-wrap:anywhere!important;color:#fff!important}
+#feed>.post.post-ad .ad-link{align-self:flex-start!important;padding:7px 0!important;color:#fff!important;font-weight:700!important;text-decoration:underline!important}
+#feed>.post.post-ad .ad-visual{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;background:#171717!important;color:#fff!important;font:30px "Times New Roman",Times,serif!important;text-align:center!important;padding:24px!important}
+#feed>.post.post-ad .ad-actions{bottom:calc(94px + env(safe-area-inset-bottom))!important}
+#feed>.post.post-ad .ad-sponsored{font:700 12px "Times New Roman",Times,serif!important;color:#fff!important}
+@media(min-width:760px){#feed>.post .caption-panel{left:18px!important;right:82px!important}#feed>.post.post-text-only .caption-panel{right:82px!important}}
+@media(max-width:360px){#feed>.post .caption-panel{left:10px!important;right:72px!important}#feed>.post .post-actions{right:5px!important;gap:10px!important}#feed>.post .caption{font-size:15px!important}}
+</style>
 <style id="worldserva-reference-functionality-restoration">
 /* Reference-style full-screen feed viewport: chrome overlays the complete post, not a clipped inner panel. */
 html,body{height:100%!important;overflow:hidden!important;background:#000!important;color:#fff!important}
