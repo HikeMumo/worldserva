@@ -536,3 +536,19 @@ nav.top .tabs button.active::after,
 }
 .feed#feed>.post:not(.post-text-only) .post-footer{width:auto!important;max-width:calc(100% - 92px)!important;padding:0!important}
 </style>
+
+<style id="worldserva-hide-post-format-indicators">
+/* Keep the feed content visually format-neutral: no Text/Video type badges or markers. */
+.feed#feed>.post .post-type-indicator,
+.feed#feed>.post .media-type-indicator,
+.feed#feed>.post .video-indicator,
+.feed#feed>.post .text-indicator,
+.feed#feed>.post .post-kind-label,
+.feed#feed>.post .media-type-label,
+.feed#feed>.post .post-type-badge,
+.feed#feed>.post .content-type-badge,
+.feed#feed>.post .video-badge,
+.feed#feed>.post .text-badge,
+.feed#feed>.post [data-media-type-label],
+.feed#feed>.post [data-post-type-label] {display:none!important;visibility:hidden!important}
+</style>
