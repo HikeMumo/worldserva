@@ -436,3 +436,20 @@ const route=location.hash.match(/^#profile-([0-9a-f-]{36})$/i);if(route)setTimeo
  @media(max-width:420px){#profileScreen .p-brandbar strong{font-size:25px!important}#profileScreen .p-brand-globe{width:50px!important;height:50px!important;flex-basis:50px!important;font-size:42px!important}#profileScreen .p-stats button{gap:5px!important;padding:0 4px!important}#profileScreen .p-stats b{font-size:20px!important}#profileScreen .p-stats span{font-size:15px!important}}
  @media(max-width:350px){#profileScreen .p-stats span{font-size:13px!important}#profileScreen .p-stats b{font-size:18px!important}}
  `;document.head.appendChild(s)})();
+
+/* User-requested correction: make the entire avatar backing panel solid white, not gray/translucent. */
+(()=>{
+ const s=document.createElement("style");
+ s.id="worldserva-profile-avatar-panel-solid-white";
+ s.textContent=`
+  #profileScreen .p-avatar-wrap{
+   background:#fff!important;
+   background-color:#fff!important;
+   border-color:#fff!important;
+   box-shadow:none!important;
+   -webkit-backdrop-filter:none!important;
+   backdrop-filter:none!important;
+  }
+ `;
+ document.head.appendChild(s);
+})();
