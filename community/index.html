@@ -576,3 +576,26 @@ nav.top .tabs button.active::after,
 </style>
 
 <style id="worldserva-hide-category-video-title-fix">.top .category-title{display:none!important;visibility:hidden!important}</style>
+
+<style id="worldserva-profile-feed-isolation-final">
+/* Keep profile view separate from the Community feed; neutralize feed author badge geometry. */
+body.worldserva-profile-page #feed,
+body.worldserva-profile-page .top,
+body.worldserva-profile-page nav.bottom,
+body.worldserva-profile-page .create-menu,
+body.worldserva-profile-page .composer,
+body.worldserva-profile-page .comment-panel { display:none!important; visibility:hidden!important; pointer-events:none!important; }
+body.worldserva-profile-page #profileScreen { display:block!important; position:fixed!important; inset:0!important; z-index:20000!important; width:100vw!important; height:100dvh!important; max-height:100dvh!important; overflow-y:auto!important; overflow-x:hidden!important; background:#000!important; color:#fff!important; }
+body.worldserva-profile-page #profileScreen:not(.open){display:none!important;}
+body.worldserva-profile-page #profileScreen .p-main { min-height:100dvh!important; padding-bottom:calc(80px + env(safe-area-inset-bottom))!important; background:#000!important; color:#fff!important; }
+body.worldserva-profile-page #profileScreen .p-head { display:none!important; }
+body.worldserva-profile-page #profileScreen .p-avatar-wrap { border-radius:22px!important; }
+body.worldserva-profile-page #profileScreen .p-avatar, body.worldserva-profile-page #profileScreen .p-avatar img, body.worldserva-profile-page #profileScreen .p-avatar video, body.worldserva-profile-page #profileScreen .p-avatar span { border-radius:50%!important; }
+body.worldserva-profile-page #profileScreen .p-grid { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+body.worldserva-profile-page #profileScreen .p-tile { overflow:hidden!important; }
+/* Poster avatar in the feed: circular image, no square frame/card treatment. */
+#feed .post-author .avatar, #feed .post-actions .open-profile .avatar { border-radius:50%!important; background:transparent!important; border:0!important; box-shadow:none!important; }
+#feed .post-author, #feed .post-meta, #feed .post-footer { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
+#feed .post-type-indicator,#feed .media-type-indicator,#feed .video-indicator,#feed .text-indicator,#feed .post-kind-label,#feed .media-type-label,#feed .post-type-badge,#feed .content-type-badge,#feed .video-badge,#feed .text-badge,[data-media-type-label],[data-post-type-label] {display:none!important;visibility:hidden!important;}
+</style>
+<script id="worldserva-profile-feed-isolation-cache-bust">(()=>{const s=document.querySelector('script[src*="community.js?"]');if(s)s.src='./community.js?v=20261207-profile-feed-isolation-1';})();</script>
